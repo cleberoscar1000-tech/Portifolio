@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  PORTFÓLIO de Cleber Oscar — dados preenchidos a partir do currículo.
+  Publicar SEMPRE junto com foto-recorte.png (mesma pasta deste index.html).
+  A classe .ph (amarelo tracejado) marca texto de exemplo que ainda precisa ser trocado.
+-->
+<title>Cleber Oscar — Consultor de Processos | Portfólio</title>
+<meta name="description" content="Portfólio de Cleber Oscar, consultor de processos e fundador da Processosnanet: mapeamento BPMN, melhoria de processos, automação e dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070A12;
+    --bg-2:#0C111D;
+    --surface:#111827;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.14);
+    --text:#E8ECF4;
+    --muted:#8A94A8;
+    --accent:#4F7CFF;
+    --accent-2:#22D3EE;
+    --grad:linear-gradient(120deg,#4F7CFF 0%,#22D3EE 100%);
+    --radius:16px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);color:var(--text);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.1}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer;border:none;font-family:inherit;
+  }
+  .btn-primary{background:var(--grad);color:#05070D;box-shadow:0 8px 30px -8px rgba(79,124,255,.6)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(34,211,238,.55)}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{background:rgba(255,255,255,.06)}
+  .btn svg{width:18px;height:18px}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(7,10,18,.7);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:20px}
+  .logo-mark{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center}
+  .logo-mark svg{width:18px;height:18px}
+  .logo-text{font-weight:700}
+  .logo-text span{color:var(--accent-2)}
+  .nav-links{display:flex;gap:34px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav .btn{padding:10px 20px;font-size:14px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:170px 0 110px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);
+    opacity:.6;
+  }
+  .glow{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none}
+  .glow-1{width:520px;height:520px;background:rgba(79,124,255,.35);top:-140px;left:-120px}
+  .glow-2{width:460px;height:460px;background:rgba(34,211,238,.22);top:60px;right:-140px}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
+  .hero-grid > *{min-width:0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);
+    font-size:13px;color:var(--muted);background:rgba(255,255,255,.03);margin-bottom:26px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 12px var(--accent-2)}
+  .hero h1{font-size:clamp(38px,4.6vw,60px);font-weight:700;margin-bottom:24px}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:540px;margin-bottom:38px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-proof{display:flex;align-items:center;gap:14px;margin-top:42px;font-size:14px;color:var(--muted)}
+  .avatars{display:flex}
+  .avatars i{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;display:block}
+  .avatars i:first-child{margin-left:0}
+
+  /* BPMN screen recording */
+  .flow-card{
+    position:relative;border:1px solid var(--line-strong);border-radius:22px;
+    background:linear-gradient(180deg,rgba(17,24,39,.85),rgba(12,17,29,.85));
+    padding:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+  }
+  .rec{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0E1424}
+  .rec-bar{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .rec-dots{display:flex;gap:6px}
+  .rec-dots i{width:10px;height:10px;border-radius:50%;display:block}
+  .rec-file{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec-file b{color:var(--text);font-weight:600}
+  .rec-live{display:flex;align-items:center;gap:6px;color:#F87171;font-weight:600;font-size:11px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .rec-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#EF4444;animation:blink 1.2s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+  .stage{position:relative;background:#fff;transition:opacity .45s ease}
+  .stage.fade{opacity:0}
+  .bpmn{display:block;width:100%;height:auto}
+  .bpmn text{font-family:'Inter',system-ui,sans-serif;font-size:10.5px;font-weight:500;fill:#1F2937}
+  .bpmn .lane-t{font-size:10px;font-weight:600;fill:#475569}
+  .bpmn .pool-t{font-size:10.5px;font-weight:700;fill:#1E293B;letter-spacing:.01em}
+  .bpmn .flow-t{font-size:9.5px;fill:#64748B}
+  .bpmn .el{opacity:0;transform:scale(.55);transform-box:fill-box;transform-origin:center;transition:opacity .3s ease,transform .45s cubic-bezier(.2,1.5,.4,1)}
+  .bpmn .el.on{opacity:1;transform:none}
+  .bpmn #pool.el{transform:scale(.96)}
+  .bpmn #pool.el.on{transform:none}
+  .bpmn .flow{fill:none;stroke:#334155;stroke-width:1.6;opacity:0}
+  .bpmn .flow.done{marker-end:url(#arr)}
+  .bpmn #cur{transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+  .bpmn #rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+  .bpmn #rip.go{animation:rip .45s ease-out}
+  @keyframes rip{from{opacity:.9;transform:scale(.15)}to{opacity:0;transform:scale(1)}}
+  .bpmn #palhl{transition:y .25s ease,opacity .2s ease}
+  .rec-status{display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:12px;color:var(--text);border-top:1px solid var(--line);min-height:36px}
+  .rec-status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2);flex:none}
+  .rec-controls{display:flex;align-items:center;gap:10px;padding:0 14px 12px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .rec-controls svg{width:12px;height:12px;fill:var(--text);flex:none}
+  .rec-progress{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+  .rec-progress span{display:block;height:100%;width:0;background:var(--grad)}
+  .flow-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .metric{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02)}
+  .metric small{display:block;font-size:11px;color:var(--muted)}
+  .metric strong{font-family:'Space Grotesk';font-size:20px}
+  .up{color:#34D399}
+
+  /* Dashboards section */
+  #dashboards{border-top:1px solid var(--line)}
+  .dash-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .dash-grid > *{min-width:0}
+  .dash-title{font-size:clamp(30px,3.6vw,44px);margin-bottom:18px;text-wrap:balance}
+  .dash-lead{color:var(--muted);font-size:17px;margin-bottom:24px;max-width:520px}
+  .dash-checks{margin-bottom:32px}
+  .dash{display:block;width:100%;height:auto}
+  .dash text{font-family:'Inter',system-ui,sans-serif}
+  .dash .d-kick{font-size:8px;font-weight:700;letter-spacing:.14em;fill:#93C5FD}
+  .dash .d-h{font-size:13px;font-weight:700;fill:#fff}
+  .dash .d-sl{font-size:8px;font-weight:600;fill:#CBD5E1}
+  .dash .d-btn{font-size:8px;font-weight:600}
+  .dash .d-panel{fill:#fff;stroke:#E2E8F0}
+  .dash .d-t{font-size:9.5px;font-weight:700;fill:#1E293B}
+  .dash .d-l{font-size:8px;fill:#64748B}
+  .dash .d-big{font-size:17px;font-weight:700;fill:#1E3A6E;font-variant-numeric:tabular-nums}
+  .dash .d-mid{font-size:15px;font-weight:700;fill:#1E293B;font-variant-numeric:tabular-nums}
+  .dash .d-lg{font-size:8px;fill:#334155}
+  .dash .d-v{font-size:7.5px;font-weight:700;fill:#0F172A;font-variant-numeric:tabular-nums}
+  .dash .d-ax{font-size:7.5px;fill:#64748B}
+  .dash .cur{transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+  .dash .rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+  .dash .rip.go{animation:rip .45s ease-out}
+  .dash rect{transition:fill .2s ease}
+
+  /* ---------- Sections ---------- */
+  section{padding:110px 0;position:relative}
+  .section-head{max-width:680px;margin-bottom:60px}
+  .section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:16px}
+  .section-head h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
+  .section-head p{color:var(--muted);font-size:18px}
+
+  .checks{list-style:none;display:grid;gap:10px;font-size:15px}
+  .checks li{display:flex;gap:10px;align-items:flex-start}
+  .checks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;
+    background:var(--grad);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat, linear-gradient(#000,#000);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat;
+  }
+
+  form{display:grid;gap:12px}
+  input,select{
+    width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line-strong);
+    background:rgba(7,10,18,.6);color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .2s;
+  }
+  input::placeholder{color:#5E687C}
+  input:focus,select:focus{border-color:var(--accent)}
+  select{appearance:none;color:var(--muted)}
+  form .btn{justify-content:center;margin-top:4px}
+  .form-note{font-size:12px;color:var(--muted);text-align:center}
+  .form-ok{display:none;padding:18px;border-radius:12px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#6EE7B7;text-align:center}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:50px 0;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot-links{display:flex;gap:26px}
+  .foot-links a:hover{color:var(--text)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.rec-live::before{animation:none}}
+
+  /* WhatsApp float */
+  .wpp{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);transition:transform .2s}
+  .wpp:hover{transform:scale(1.08)}
+  .wpp svg{width:28px;height:28px;fill:#fff}
+
+  /* ---------- Portfólio ---------- */
+  .ph{color:#FDE68A;border-bottom:1.5px dashed #FBBF24;padding:0 2px}
+  .ph-tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FBBF24;border:1px dashed rgba(251,191,36,.6);border-radius:999px;padding:2px 9px;vertical-align:middle}
+  .logo-mark.ini{font-family:'Space Grotesk';font-size:13px;font-weight:700;color:#05070D}
+
+  .hero-grid.me{grid-template-columns:1.25fr .75fr}
+  .hero h1 .hi{display:block;font-size:.5em;color:var(--muted);font-weight:500;margin-bottom:10px;letter-spacing:0}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+  .chip{font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:var(--text)}
+  .photo-card{position:relative;justify-self:center;width:100%;max-width:360px}
+  .photo{
+    aspect-ratio:4/5;border-radius:26px;border:1px solid transparent;
+    background:linear-gradient(160deg,#16203A,#0C111D) padding-box,var(--grad) border-box;
+    display:grid;place-items:center;text-align:center;overflow:hidden;position:relative;
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  /* foto executiva: recorte sem fundo (foto-recorte.png) sobre fundo de estúdio */
+  .photo.studio{
+    background:
+      radial-gradient(ellipse 75% 60% at 50% 38%,#FFFFFF 0%,#E9EEF6 45%,#C9D4E4 100%) padding-box,
+      var(--grad) border-box;
+  }
+  .photo img.exec{object-position:6% 50%;transform:scale(1.3);transform-origin:50% 42%;filter:contrast(1.03) brightness(1.04)}
+  .photo .ini-big{font-family:'Space Grotesk';font-size:92px;font-weight:700;line-height:1}
+  .photo .ph-tag{margin-top:14px}
+  .photo-badge{
+    position:absolute;left:-18px;bottom:28px;display:flex;align-items:center;gap:10px;
+    padding:12px 16px;border-radius:14px;border:1px solid var(--line-strong);
+    background:rgba(12,17,29,.92);backdrop-filter:blur(8px);font-size:13px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)
+  }
+  .photo-badge b{display:block;font-size:14px}
+  .photo-badge small{color:var(--muted)}
+  .photo-badge .logo-mark{width:30px;height:30px;flex:none}
+
+  /* About */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+  .about-text p{color:var(--muted);font-size:17px;margin-bottom:18px}
+  .about-text p strong{color:var(--text);font-weight:600}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  .fact{padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+  .fact small{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+  .fact b{font-family:'Space Grotesk';font-size:18px}
+
+  /* Skills */
+  .skills{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .skill{padding:30px 26px;border-radius:20px;border:1px solid var(--line);background:var(--bg);transition:border-color .3s ease,transform .3s ease}
+  .skill:hover{border-color:rgba(79,124,255,.5);transform:translateY(-4px)}
+  .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(79,124,255,.12);border:1px solid rgba(79,124,255,.3);margin-bottom:22px}
+  .icon svg{width:24px;height:24px;stroke:var(--accent-2)}
+  .skill h3{font-size:21px;margin-bottom:10px}
+  .skill p{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .skill .checks{font-size:14px}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:44px}
+
+  /* Projects */
+  .project{padding:40px 0}
+  .project + .project{border-top:1px solid var(--line);margin-top:30px;padding-top:70px}
+  .proj-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .proj-grid > *{min-width:0}
+  .proj-grid.rev{grid-template-columns:1.1fr .9fr}
+  .proj-grid.rev > .proj-text{order:2}
+  .proj-num{font-family:'Space Grotesk';font-size:14px;color:var(--muted);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+  .proj-num::after{content:"";height:1px;width:60px;background:var(--grad);opacity:.6}
+  .proj-text h3{font-size:clamp(26px,3vw,36px);margin-bottom:16px;text-wrap:balance}
+  .proj-text > p{color:var(--muted);font-size:16px;margin-bottom:22px}
+  .proj-meta{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;margin-bottom:24px}
+  .proj-meta dt{color:var(--muted)}
+  .proj-meta dd{color:var(--text)}
+  .proj-text .checks{margin-bottom:28px;font-size:15px}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:70px}
+  .more{padding:28px 26px;border-radius:18px;border:1px solid var(--line);background:var(--bg-2);transition:border-color .3s ease,transform .3s ease}
+  .more:hover{border-color:rgba(79,124,255,.5);transform:translateY(-4px)}
+  .more-co{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+  .more-num{display:block;font-family:'Space Grotesk';font-size:30px;font-weight:700;margin:14px 0 2px;line-height:1.15}
+  .more-num small{display:block;font-family:'Inter';font-size:13px;font-weight:500;color:var(--muted);margin-top:4px}
+  .more h4{font-size:18px;margin:16px 0 8px}
+  .more p{color:var(--muted);font-size:14px}
+  .tl .co{color:var(--muted);font-weight:500}
+
+  /* Timeline */
+  .timeline{position:relative;max-width:820px;margin:0 auto}
+  .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--accent),var(--accent-2));opacity:.5}
+  .tl{position:relative;padding:0 0 42px 48px}
+  .tl:last-child{padding-bottom:0}
+  .tl::before{content:"";position:absolute;left:4px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--accent-2);box-shadow:0 0 0 5px var(--bg)}
+  .tl .when{font-size:13px;color:var(--accent-2);font-weight:600;letter-spacing:.04em}
+  .tl h4{font-size:21px;margin:6px 0 8px}
+  .tl p{color:var(--muted);font-size:15px}
+
+  /* Video */
+  .video-card{display:grid;grid-template-columns:1.2fr .8fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line-strong);background:var(--bg-2)}
+  .video-thumb{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .video-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:transform .4s ease,opacity .3s ease}
+  .video-thumb:hover img{transform:scale(1.04);opacity:1}
+  .play{position:absolute;inset:0;display:grid;place-items:center}
+  .play span{width:74px;height:74px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 40px -6px rgba(34,211,238,.6)}
+  .play svg{width:28px;height:28px;fill:#05070D;margin-left:4px}
+  .video-info{padding:40px 36px;display:flex;flex-direction:column;justify-content:center}
+  .video-info h3{font-size:28px;margin:6px 0 12px}
+  .video-info p{color:var(--muted);font-size:15px;margin-bottom:24px}
+  .video-info .btn{align-self:flex-start}
+
+  /* Contact */
+  .cta-box{
+    position:relative;overflow:hidden;border-radius:28px;padding:64px 56px;border:1px solid var(--line-strong);
+    background:radial-gradient(ellipse at top left,rgba(79,124,255,.25),transparent 55%),radial-gradient(ellipse at bottom right,rgba(34,211,238,.18),transparent 55%),var(--bg-2);
+    display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;
+  }
+  .cta-box h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:16px}
+  .cta-box > div > p{color:var(--muted);font-size:17px;margin-bottom:28px}
+  .links{display:grid;gap:10px}
+  .link-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(7,10,18,.45);transition:border-color .2s,background .2s}
+  .link-row:hover{border-color:rgba(79,124,255,.5);background:rgba(79,124,255,.06)}
+  .link-row .li{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(79,124,255,.12);border:1px solid rgba(79,124,255,.3)}
+  .link-row .li svg{width:18px;height:18px}
+  .link-row small{display:block;color:var(--muted);font-size:12px}
+  .link-row b{font-size:15px;font-weight:600;word-break:break-word}
+  textarea{
+    width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line-strong);min-height:120px;resize:vertical;
+    background:rgba(7,10,18,.6);color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .2s;
+  }
+  textarea::placeholder{color:#5E687C}
+  textarea:focus{border-color:var(--accent)}
+
+  /* Gravação de tela: manual operacional + agente de IA */
+  .agent{display:block;width:100%;height:auto}
+  .agent text{font-family:'Inter',system-ui,sans-serif}
+  .agent .a-t{font-size:9.5px;font-weight:700;fill:#1E293B}
+  .agent .a-n{font-size:8px;font-weight:500;fill:#1F2937}
+  .agent .a-s{font-size:7.5px;fill:#64748B}
+  .agent .a-h{font-size:9px;font-weight:700;fill:#1E293B}
+  .agent .a-p{font-size:8.5px;fill:#334155}
+  .agent .a-m{font-size:8.5px;fill:#1E293B}
+  .agent .a-fl{fill:none;stroke:#94A3B8;stroke-width:1.2;marker-end:url(#aArr)}
+  .agent .a-hide{opacity:0;transition:opacity .35s ease}
+  .agent .a-hide.on{opacity:1}
+  .agent #aSceneA,.agent #aSceneB{transition:opacity .45s ease}
+  .agent #aHl{transition:x .35s ease,y .35s ease,width .35s ease,height .35s ease,opacity .2s ease}
+  .agent .cur{transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+  .agent .rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+  .agent .rip.go{animation:rip .45s ease-out}
+
+  /* Gravação de tela: plano de metas OKR */
+  .okr{display:block;width:100%;height:auto}
+  .okr text{font-family:'Inter',system-ui,sans-serif}
+  .okr .o-k{font-size:6.5px;font-weight:700;letter-spacing:.12em;fill:#94A3B8}
+  .okr .o-ob{font-size:8px;font-weight:700;fill:#0F172A}
+  .okr .o-kr{font-size:7.5px;fill:#334155}
+  .okr .o-v{font-size:7.5px;font-weight:700;fill:#0F172A;font-variant-numeric:tabular-nums}
+  .okr .o-btn{font-size:8px;font-weight:600}
+  .okr .o-hide{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+  .okr .o-hide.on{opacity:1;transform:none}
+  .okr .o-con{fill:none;stroke:#94A3B8;stroke-width:1.2;opacity:0}
+  .okr rect{transition:fill .3s ease}
+  .okr .cur{transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+  .okr .rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+  .okr .rip.go{animation:rip .45s ease-out}
+
+  /* Gravação de tela: PDCA na rede franqueada */
+  .gol{display:block;width:100%;height:auto}
+  .gol text{font-family:'Inter',system-ui,sans-serif}
+  .gol .g-t{font-size:9.5px;font-weight:700;fill:#1E293B}
+  .gol .g-l{font-size:7.5px;fill:#334155}
+  .gol .g-s{font-size:6.5px;fill:#64748B}
+  .gol .g-v{font-size:7.5px;font-weight:700;fill:#0F172A;font-variant-numeric:tabular-nums}
+  .gol .g-q{transition:fill .3s ease}
+  .gol .g-f{transition:fill .5s ease}
+  .gol .g-hl{transition:opacity .3s ease}
+  .gol .cur{transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+  .gol .rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+  .gol .rip.go{animation:rip .45s ease-out}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero-grid,.hero-grid.me,.about,.proj-grid,.proj-grid.rev,.cta-box,.video-card{grid-template-columns:1fr}
+    .proj-grid.rev > .proj-text{order:0}
+    .skill-grid{grid-template-columns:1fr 1fr}
+    .more-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .photo-card{max-width:300px}
+    .cta-box{padding:44px 26px}
+  }
+  @media (max-width:560px){
+    .hero{padding:120px 0 70px}
+    section{padding:76px 0}
+    .nav .btn{display:none}
+    .skill-grid,.facts{grid-template-columns:1fr}
+    .flow-card{padding:12px}
+    .rec-file span{display:none}
+    .rec-bar{gap:8px;padding:8px 10px}
+    .photo-badge{left:8px;bottom:14px}
+    .video-info{padding:28px 22px}
+    .proj-meta{grid-template-columns:1fr;gap:2px}
+    .proj-meta dd{margin-bottom:8px}
+    .cta-box{padding:36px 16px}
+    .link-row{padding:12px;gap:12px}
+    .link-row b{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark ini">CO</span>
+      <b class="logo-text">Cleber Oscar</b>
+    </a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#competencias">Competências</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#video">Vídeo</a>
+    </div>
+    <a href="#contato" class="btn btn-primary">Fale comigo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="glow glow-1"></div><div class="glow glow-2"></div>
+  <div class="container hero-grid me">
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot"></span>Analista de Processos e Negócios Sênior · Fundador da Processosnanet</div>
+      <h1><span class="hi">Olá, eu sou <span style="white-space:nowrap">Cleber Oscar 👋</span></span>Transformo processos confusos em <span class="grad-text">operações claras.</span></h1>
+      <p class="lead">Há mais de 17 anos eu mapeio, melhoro e automatizo processos — e construo os dashboards que mostram onde a operação ganha ou perde dinheiro. Aqui estão alguns dos trabalhos que eu faço.</p>
+      <div class="hero-ctas">
+        <a href="#projetos" class="btn btn-primary">Ver projetos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+      </div>
+      <div class="hero-tags">
+        <span class="chip">+17 anos de experiência</span><span class="chip">BPMN · Bizagi</span><span class="chip">Lean Six Sigma</span><span class="chip">Dashboards e KPIs</span>
+      </div>
+    </div>
+
+    <div class="photo-card reveal">
+      <!-- A foto fica no arquivo foto-recorte.png (fundo removido), na mesma pasta deste index.html -->
+      <div class="photo studio">
+        <img src="foto-recorte.png" class="exec" alt="Cleber Oscar, consultor de processos">
+      </div>
+      <div class="photo-badge">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#05070D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg></span>
+        <div><b>Processosnanet</b><small>Fundador &amp; consultor</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container about">
+    <div class="section-head reveal" style="margin-bottom:0">
+      <div class="kicker">Sobre mim</div>
+      <h2>Processo bom é o que <span class="grad-text">todo mundo entende</span>.</h2>
+    </div>
+    <div class="about-text reveal">
+      <p>Sou consultor de processos e fundador da <strong>Processosnanet</strong>. Meu trabalho é enxergar a operação como ela realmente é, desenhar o fluxo em <strong>BPMN</strong>, eliminar o que não gera valor e automatizar o que é repetitivo.</p>
+      <p>Também transformo os dados da operação em <strong>dashboards interativos</strong>, para que a decisão saia de um painel claro — e não de planilhas soltas.</p>
+      <p>São mais de <strong>17 anos</strong> como analista de processos e negócios em empresas dos setores bancário, aéreo, saúde, logístico e turismo — como <strong>Banco BTG Pactual, Gol Linhas Aéreas e Unimed</strong>. Sou formado em Logística, tenho MBA em Administração Estratégica e sou Green Belt em Lean Six Sigma.</p>
+      <div class="facts">
+        <div class="fact"><small>Experiência</small><b>+17 anos</b></div>
+        <div class="fact"><small>Base</small><b>São Paulo/SP</b></div>
+        <div class="fact"><small>Processos mapeados em BPMN</small><b>+460</b></div>
+        <div class="fact"><small>POPs documentados</small><b>+200</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETÊNCIAS -->
+<section class="skills" id="competencias">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="kicker">Competências</div>
+      <h2>Do mapa ao <span class="grad-text">painel de controle</span>.</h2>
+      <p>As quatro frentes em que eu trabalho no dia a dia.</p>
+    </div>
+    <div class="skill-grid">
+      <article class="skill reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v4a2 2 0 0 0 2 2H14"/><circle cx="17.5" cy="6" r="2.5"/></svg></div>
+        <h3>Mapeamento BPMN</h3>
+        <p>Fluxos de ponta a ponta, com raias, responsáveis e regras de decisão.</p>
+        <ul class="checks"><li>AS-IS e TO-BE no Bizagi</li><li>Squads com as áreas</li><li>POPs conforme a ISO 9001</li></ul>
+      </article>
+      <article class="skill reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Melhoria de processos</h3>
+        <p>Menos retrabalho, menos gargalos e regras claras para todos.</p>
+        <ul class="checks"><li>Lean, Kaizen e Six Sigma (DMAIC)</li><li>Ciclo PDCA e OKR</li><li>PMO, Scrum e Kanban</li></ul>
+      </article>
+      <article class="skill reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Automação</h3>
+        <p>Tarefas manuais e repetitivas rodando sozinhas.</p>
+        <ul class="checks"><li>Agentes de IA aplicados a processos</li><li>Implantação de sistemas (Totvs)</li><li>Treinamentos e manuais</li></ul>
+      </article>
+      <article class="skill reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
+        <h3>Dashboards</h3>
+        <p>Painéis interativos com filtros, para decidir com dados.</p>
+        <ul class="checks"><li>Dashboards estratégicos e de performance</li><li>KPIs de custo, faturamento e logística</li><li>Resultados para diretoria</li></ul>
+      </article>
+    </div>
+    <div class="tools reveal">
+      <span class="chip">BPMN</span><span class="chip">Bizagi</span><span class="chip">BPM</span><span class="chip">Lean</span><span class="chip">Kaizen</span><span class="chip">Six Sigma (DMAIC)</span><span class="chip">PDCA</span><span class="chip">SIPOC</span><span class="chip">Canvas</span><span class="chip">OKR</span><span class="chip">PMO</span><span class="chip">Scrum</span><span class="chip">Kanban</span><span class="chip">ISO 9001 · SGQ</span><span class="chip">Excel</span><span class="chip">Totvs</span><span class="chip">IA aplicada a processos</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">Projetos em destaque</div>
+      <h2>Veja o trabalho <span class="grad-text">acontecendo</span>.</h2>
+      <p>Gravações de tela que mostram como eu monto um mapeamento, um dashboard e um agente de IA a partir do processo.</p>
+    </div>
+
+    <!-- Projeto 1: BPMN -->
+    <div class="project">
+      <div class="proj-grid">
+        <div class="proj-text reveal">
+          <div class="proj-num">01 · Mapeamento BPMN</div>
+          <h3>Processo de recebimento de nota fiscal</h3>
+          <p>Mapeamento do caminho da nota desde a chegada da mercadoria até a programação do pagamento, passando por quatro áreas e pelas decisões que travam o processo.</p>
+          <dl class="proj-meta">
+            <dt>Áreas</dt><dd>Almoxarifado · Compras · Fiscal · Financeiro</dd>
+            <dt>Entregas</dt><dd>Mapa BPMN, regras de decisão e pontos de melhoria</dd>
+          </dl>
+          <ul class="checks">
+            <li>Piscina com 4 raias e responsáveis claros</li>
+            <li>Gateways para divergência de pedido e NF inválida</li>
+            <li>Base pronta para melhoria e automação</li>
+          </ul>
+        </div>
+        <div class="flow-card reveal">
+      <div class="rec">
+        <div class="rec-bar">
+          <div class="rec-dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+          <div class="rec-file"><span>Modelador BPMN — </span><b>Recebimento_de_nota.bpm</b></div>
+          <div class="rec-live" id="recLive">REC 00:00</div>
+        </div>
+        <div class="stage" id="stage">
+          <svg class="bpmn" id="bpmn" viewBox="0 0 600 360" role="img" aria-label="Gravação de tela: montagem do mapeamento BPMN do processo de recebimento de nota, com piscina, raias, eventos, tarefas e gateways">
+            <defs>
+              <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#EEF1F6" stroke-width="1"/></pattern>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker>
+              <linearGradient id="taskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF1FF"/></linearGradient>
+            </defs>
+
+            <!-- world: everything that scrolls/zooms with the canvas -->
+            <g id="world">
+              <rect x="-200" y="-400" width="1800" height="1200" fill="url(#grid)"/>
+
+              <!-- pool + lanes -->
+              <g id="pool" class="el">
+                <rect x="60" y="10" width="1130" height="340" fill="#fff" fill-opacity=".6" stroke="#94A3B8" stroke-width="1.3"/>
+                <rect x="60" y="10" width="24" height="340" fill="#E9EDF4" stroke="#94A3B8" stroke-width="1.3"/>
+                <rect x="84" y="10" width="20" height="340" fill="#F4F6FA" stroke="#CBD5E1"/>
+                <line x1="84" y1="95" x2="1190" y2="95" stroke="#CBD5E1" stroke-width="1.3"/>
+                <line x1="84" y1="180" x2="1190" y2="180" stroke="#CBD5E1" stroke-width="1.3"/>
+                <line x1="84" y1="265" x2="1190" y2="265" stroke="#CBD5E1" stroke-width="1.3"/>
+              </g>
+              <text id="t-pool" class="pool-t" x="72" y="180" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 72 180)" data-text="Processo de recebimento de nota"></text>
+              <text id="t-l1" class="lane-t" x="94" y="52.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 94 52.5)" data-text="Almoxarifado"></text>
+              <text id="t-l2" class="lane-t" x="94" y="137.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 94 137.5)" data-text="Compras"></text>
+              <text id="t-l3" class="lane-t" x="94" y="222.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 94 222.5)" data-text="Fiscal"></text>
+              <text id="t-l4" class="lane-t" x="94" y="307.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 94 307.5)" data-text="Financeiro"></text>
+
+              <!-- sequence flows -->
+              <path id="f1"  class="flow" d="M154 52 H183"/>
+              <path id="f2"  class="flow" d="M295 52 H328"/>
+              <path id="f3"  class="flow" d="M440 52 H468"/>
+              <path id="f4"  class="flow" d="M490 74 V114"/>
+              <path id="f5"  class="flow" d="M546 137 H590"/>
+              <path id="f6"  class="flow" d="M512 52 H670 V199"/>
+              <path id="f7"  class="flow" d="M726 222 H768"/>
+              <path id="f8"  class="flow" d="M790 200 V160"/>
+              <path id="f9"  class="flow" d="M846 137 H896"/>
+              <path id="f10" class="flow" d="M812 222 H854"/>
+              <path id="f11" class="flow" d="M966 222 H1040 V284"/>
+              <path id="f12" class="flow" d="M1096 307 H1136"/>
+              <text id="t-sim1" class="flow-t" x="497" y="90" data-text="Sim"></text>
+              <text id="t-nao1" class="flow-t" x="519" y="45" data-text="Não"></text>
+              <text id="t-nao2" class="flow-t" x="797" y="190" data-text="Não"></text>
+              <text id="t-sim2" class="flow-t" x="818" y="215" data-text="Sim"></text>
+
+              <!-- events, tasks, gateways -->
+              <g id="e-start" class="el"><circle cx="140" cy="52" r="14" fill="#E8F8EE" stroke="#22A35A" stroke-width="2"/></g>
+              <text id="t-start" x="140" y="84" text-anchor="middle" data-text="Início"></text>
+
+              <g id="e-t1" class="el"><rect x="183" y="29" width="112" height="46" rx="8" fill="url(#taskG)" stroke="#4F7CFF" stroke-width="1.4"/></g>
+              <text id="t-t1" x="239" y="55.5" text-anchor="middle" data-text="Receber mercadoria|e nota fiscal"></text>
+
+              <g id="e-t2" class="el"><rect x="328" y="29" width="112" height="46" rx="8" fill="url(#taskG)" stroke="#4F7CFF" stroke-width="1.4"/></g>
+              <text id="t-t2" x="384" y="55.5" text-anchor="middle" data-text="Conferir NF x|pedido de compra"></text>
+
+              <g id="e-g1" class="el"><polygon points="490,30 512,52 490,74 468,52" fill="#FFF7E0" stroke="#E0A100" stroke-width="1.6"/><path d="M483 45 L497 59 M497 45 L483 59" stroke="#C98F00" stroke-width="2.2" stroke-linecap="round"/></g>
+              <text id="t-g1" x="490" y="24" text-anchor="middle" data-text="Divergência?"></text>
+
+              <g id="e-t3" class="el"><rect x="434" y="114" width="112" height="46" rx="8" fill="url(#taskG)" stroke="#4F7CFF" stroke-width="1.4"/></g>
+              <text id="t-t3" x="490" y="140.5" text-anchor="middle" data-text="Notificar|fornecedor"></text>
+
+              <g id="e-end1" class="el"><circle cx="604" cy="137" r="14" fill="#FDECEC" stroke="#D9363E" stroke-width="3.2"/></g>
+              <text id="t-end1" x="604" y="169" text-anchor="middle" data-text="NF recusada"></text>
+
+              <g id="e-t4" class="el"><rect x="614" y="199" width="112" height="46" rx="8" fill="url(#taskG)" stroke="#4F7CFF" stroke-width="1.4"/></g>
+              <text id="t-t4" x="670" y="225.5" text-anchor="middle" data-text="Validar XML|na SEFAZ"></text>
+
+              <g id="e-g2" class="el"><polygon points="790,200 812,222 790,244 768,222" fill="#FFF7E0" stroke="#E0A100" stroke-width="1.6"/><path d="M783 215 L797 229 M797 215 L783 229" stroke="#C98F00" stroke-width="2.2" stroke-linecap="round"/></g>
+              <text id="t-g2" x="790" y="259" text-anchor="middle" data-text="NF válida?"></text>
+
+              <g id="e-t5" class="el"><rect x="734" y="114" width="112" height="46" rx="8" fill="url(#taskG)" stroke="#4F7CFF" stroke-width="1.4"/></g>
+              <text id="t-t5" x="790" y="140.5" text-anchor="middle" data-text="Solicitar carta|de correção"></text>
+
+              <g id="e-end2" class="el"><circle cx="910" cy="137" r="14" fill="#FDECEC" stroke="#D9363E" stroke-width="3.2"/></g>
+              <text id="t-end2" x="910" y="169" text-anchor="middle" data-text="Aguarda correção"></text>
+
+              <g id="e-t6" class="el"><rect x="854" y="199" width="112" height="46" rx="8" fill="url(#taskG)" stroke="#4F7CFF" stroke-width="1.4"/></g>
+              <text id="t-t6" x="910" y="225.5" text-anchor="middle" data-text="Escriturar NF|no ERP"></text>
+
+              <g id="e-t7" class="el"><rect x="984" y="284" width="112" height="46" rx="8" fill="url(#taskG)" stroke="#4F7CFF" stroke-width="1.4"/></g>
+              <text id="t-t7" x="1040" y="310.5" text-anchor="middle" data-text="Programar|pagamento"></text>
+
+              <g id="e-end3" class="el"><circle cx="1150" cy="307" r="14" fill="#FDECEC" stroke="#D9363E" stroke-width="3.2"/></g>
+              <text id="t-end3" x="1150" y="339" text-anchor="middle" data-text="NF lançada"></text>
+            </g>
+
+            <!-- palette (fixed on screen) -->
+            <rect x="0" y="0" width="46" height="360" fill="#F3F5F9"/>
+            <line x1="46" y1="0" x2="46" y2="360" stroke="#DDE2EA"/>
+            <rect id="palhl" x="5" y="22" width="36" height="36" rx="7" fill="#DCE6FF" stroke="#4F7CFF" opacity="0"/>
+            <circle cx="23" cy="40" r="8" fill="#E8F8EE" stroke="#22A35A" stroke-width="2"/>
+            <rect x="13" y="75" width="20" height="14" rx="3" fill="#fff" stroke="#4F7CFF" stroke-width="1.5"/>
+            <polygon points="23,115 32,124 23,133 14,124" fill="#FFF7E0" stroke="#E0A100" stroke-width="1.5"/>
+            <circle cx="23" cy="166" r="8" fill="#FDECEC" stroke="#D9363E" stroke-width="3"/>
+            <path d="M13 208 H29" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+            <rect x="13" y="242" width="20" height="16" fill="#fff" stroke="#64748B" stroke-width="1.3"/><path d="M17 242 V258 M17 250 H33" stroke="#64748B" stroke-width="1.3"/>
+            <g transform="translate(23 322)" id="zoomBtn">
+              <rect x="-13" y="-13" width="26" height="26" rx="6" fill="#fff" stroke="#CBD5E1"/>
+              <path d="M-6 -2 V-6 H-2 M2 -6 H6 V-2 M6 2 V6 H2 M-2 6 H-6 V2" fill="none" stroke="#475569" stroke-width="1.5"/>
+            </g>
+
+            <!-- cursor -->
+            <circle id="rip" cx="0" cy="0" r="16"/>
+            <g id="cur" style="transform:translate(330px,190px)">
+              <g id="ghost" transform="translate(16,20)" opacity=".6"></g>
+              <path d="M0 0 L0 17 L4.6 12.8 L7.8 20 L10.6 18.8 L7.5 11.8 L13.5 11.8 Z" fill="#0F172A" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="rec-status" id="recStatus">Abrindo o modelador…</div>
+        <div class="rec-controls">
+          <svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></svg>
+          <span id="recTime">0:00</span>
+          <div class="rec-progress"><span id="recProg"></span></div>
+          <span id="recTotal">0:30</span>
+        </div>
+      </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projeto 2: Dashboard -->
+    <div class="project">
+      <div class="proj-grid rev">
+        <div class="proj-text reveal">
+          <div class="proj-num">02 · Dashboard interativo</div>
+          <h3>Dashboard de prejuízos por setor e praça</h3>
+          <p>Painel em Excel com filtros de ano e mês que atualiza na hora os indicadores de valor, casos, ticket médio, participação por setor e praças com maior prejuízo.</p>
+          <dl class="proj-meta">
+            <dt>Ferramenta</dt><dd>Excel (segmentações de dados e gráficos dinâmicos)</dd>
+            <dt>Entregas</dt><dd>Painel único, filtros por período e ranking de praças</dd>
+          </dl>
+          <ul class="checks">
+            <li>Rosca, colunas, linha e barras no mesmo painel</li>
+            <li>Comparação entre 2025 e 2026 com um clique</li>
+            <li>Valores da animação são dados de exemplo</li>
+          </ul>
+          <a href="https://www.youtube.com/watch?v=6prejYfTNAQ" target="_blank" rel="noopener" class="btn btn-ghost">Ver o vídeo completo no YouTube ↗</a>
+        </div>
+        <div class="flow-card reveal">
+      <div class="rec">
+        <div class="rec-bar">
+          <div class="rec-dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+          <div class="rec-file"><span>Excel — </span><b>Dashboard_Prejuizos.xlsx</b></div>
+          <div class="rec-live" id="dLive">REC 00:00</div>
+        </div>
+        <div class="stage">
+          <svg class="dash" id="dash" viewBox="0 0 600 360" role="img" aria-label="Gravação de tela: dashboard interativo de prejuízos por setor e praça, com filtros de ano e mês sendo aplicados">
+            <defs>
+              <linearGradient id="dAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".28"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="600" height="360" fill="#F1F4F9"/>
+
+            <!-- header + slicers -->
+            <rect x="8" y="8" width="584" height="46" rx="4" fill="#1E3A6E"/>
+            <text x="22" y="27" class="d-kick">QUADRO GERAL</text>
+            <text x="22" y="44" class="d-h">Dashboard de Prejuízos</text>
+            <rect x="268" y="13" width="78" height="36" rx="3" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/>
+            <text x="274" y="24" class="d-sl">Ano</text>
+            <g id="dYears"></g>
+            <rect x="352" y="13" width="232" height="36" rx="3" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/>
+            <text x="358" y="24" class="d-sl">Mês</text>
+            <g id="dMonths"></g>
+
+            <!-- panel A: KPIs -->
+            <rect x="8" y="60" width="168" height="126" rx="6" class="d-panel"/>
+            <text x="18" y="77" class="d-t">Prejuízos definitivos</text>
+            <text x="18" y="98" class="d-l">Valor total</text>
+            <text x="18" y="119" class="d-big" id="dTotal">R$ 0</text>
+            <text x="18" y="141" class="d-l">Casos ocorridos</text>
+            <text x="18" y="161" class="d-mid" id="dCasos">0</text>
+            <text x="18" y="178" class="d-l" id="dTicket">Ticket médio: R$ 0</text>
+
+            <!-- panel B: donut -->
+            <rect x="182" y="60" width="176" height="126" rx="6" class="d-panel"/>
+            <text x="192" y="77" class="d-t">Casos por setor</text>
+            <circle cx="230" cy="130" r="34" fill="none" stroke="#EEF2F7" stroke-width="14"/>
+            <g id="dDonut" transform="rotate(-90 230 130)"></g>
+            <text x="230" y="133" text-anchor="middle" class="d-mid" style="font-size:11px" id="dDonutC">0</text>
+            <g id="dLegend"></g>
+
+            <!-- panel C: columns -->
+            <rect x="364" y="60" width="228" height="126" rx="6" class="d-panel"/>
+            <text x="374" y="77" class="d-t">% do valor por setor</text>
+            <line x1="372" y1="168" x2="584" y2="168" stroke="#E2E8F0"/>
+            <g id="dCols"></g>
+
+            <!-- panel D: line -->
+            <rect x="8" y="192" width="300" height="160" rx="6" class="d-panel"/>
+            <text x="18" y="209" class="d-t">Valores R$ por setor</text>
+            <line x1="24" y1="322" x2="296" y2="322" stroke="#E2E8F0"/>
+            <path id="dArea" fill="url(#dAreaG)"/>
+            <path id="dLine" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+            <g id="dPts"></g>
+
+            <!-- panel E: horizontal bars -->
+            <rect x="314" y="192" width="278" height="160" rx="6" class="d-panel"/>
+            <text x="324" y="209" class="d-t">Praças com maiores prejuízos</text>
+            <g id="dBars"></g>
+
+            <!-- cursor -->
+            <circle class="rip" id="dRip" cx="0" cy="0" r="16"/>
+            <g id="dCur" class="cur" style="transform:translate(300px,250px)">
+              <path d="M0 0 L0 17 L4.6 12.8 L7.8 20 L10.6 18.8 L7.5 11.8 L13.5 11.8 Z" fill="#0F172A" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="rec-status" id="dStatus">Abrindo o dashboard…</div>
+        <div class="rec-controls">
+          <svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></svg>
+          <span id="dTime">0:00</span>
+          <div class="rec-progress"><span id="dProg"></span></div>
+          <span id="dTot">0:32</span>
+        </div>
+      </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projeto 3: Manual operacional + agente de IA -->
+    <div class="project">
+      <div class="proj-grid">
+        <div class="proj-text reveal">
+          <div class="proj-num">03 · Manual operacional + agente de IA</div>
+          <h3>Do mapeamento BPMN ao agente que tira dúvidas do processo</h3>
+          <p>Trabalho que fiz no Banco BTG Pactual: a partir dos processos mapeados em BPMN, montei o manual operacional e usei esse conteúdo como base de um agente de IA (por exemplo, no Claude) que responde às dúvidas dos times sobre o processo.</p>
+          <dl class="proj-meta">
+            <dt>Origem</dt><dd>Experiência no Banco BTG Pactual</dd>
+            <dt>Entregas</dt><dd>Manual operacional + agente de IA com base de conhecimento</dd>
+          </dl>
+          <ul class="checks">
+            <li>Manual gerado direto do mapeamento: responsáveis, etapas e regras</li>
+            <li>Agente responde no chat e cita a etapa de origem</li>
+            <li>Conhecimento operacional distribuído entre os times</li>
+            <li>Processo da animação é um exemplo ilustrativo</li>
+          </ul>
+        </div>
+        <div class="flow-card reveal">
+          <div class="rec">
+            <div class="rec-bar">
+              <div class="rec-dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+              <div class="rec-file"><span id="aApp">Gerador de manual — </span><b id="aFile">Manual_Operacional.docx</b></div>
+              <div class="rec-live" id="aLive">REC 00:00</div>
+            </div>
+            <div class="stage" id="aStage">
+              <svg class="agent" id="agent" viewBox="0 0 600 360" role="img" aria-label="Gravação de tela: manual operacional gerado a partir de um mapeamento BPMN e um agente de IA respondendo perguntas sobre o processo">
+                <defs>
+                  <marker id="aArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#94A3B8"/></marker>
+                  <linearGradient id="aBotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F7CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+                </defs>
+                <rect width="600" height="360" fill="#F1F4F9"/>
+
+                <!-- CENA A: mapeamento -> manual -->
+                <g id="aSceneA">
+                  <rect x="8" y="8" width="244" height="344" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                  <text x="18" y="25" class="a-t">Mapeamento BPMN</text>
+                  <rect id="aGenR" x="176" y="13" width="68" height="17" rx="3" fill="#3B82F6"/>
+                  <text x="210" y="24.5" text-anchor="middle" class="a-s" style="fill:#fff;font-weight:600">Gerar manual</text>
+                  <line x1="8" y1="36" x2="252" y2="36" stroke="#E2E8F0"/>
+
+                  <path class="a-fl" d="M100 50 V58"/><path class="a-fl" d="M100 84 V96"/><path class="a-fl" d="M100 122 V128"/>
+                  <path class="a-fl" d="M112 140 H150"/><path class="a-fl" d="M100 152 V166"/><path class="a-fl" d="M100 192 V204"/>
+                  <path class="a-fl" d="M100 230 V242"/><path class="a-fl" d="M100 268 V282"/>
+
+                  <circle cx="100" cy="42" r="8" fill="#E8F8EE" stroke="#22A35A" stroke-width="1.8"/>
+                  <g id="aN1"><rect x="40" y="58" width="120" height="26" rx="5" fill="#fff" stroke="#3B82F6" stroke-width="1.3"/><text x="100" y="74" text-anchor="middle" class="a-n">Receber mercadoria e NF</text></g>
+                  <g id="aN2"><rect x="40" y="96" width="120" height="26" rx="5" fill="#fff" stroke="#3B82F6" stroke-width="1.3"/><text x="100" y="112" text-anchor="middle" class="a-n">Conferir NF x pedido</text></g>
+                  <g id="aGw"><polygon points="100,128 112,140 100,152 88,140" fill="#FFF7E0" stroke="#E0A100" stroke-width="1.4"/><path d="M95 135 L105 145 M105 135 L95 145" stroke="#C98F00" stroke-width="1.6" stroke-linecap="round"/></g>
+                  <text x="84" y="143" text-anchor="end" class="a-s">Divergência?</text>
+                  <text x="118" y="136" class="a-s">Sim</text>
+                  <text x="105" y="162" class="a-s">Não</text>
+                  <g id="aN2b"><rect x="150" y="127" width="94" height="26" rx="5" fill="#fff" stroke="#F59E0B" stroke-width="1.3"/><text x="197" y="143" text-anchor="middle" class="a-n">Notificar fornecedor</text></g>
+                  <text x="197" y="164" text-anchor="middle" class="a-s" style="fill:#D9363E">NF recusada</text>
+                  <g id="aN3"><rect x="40" y="166" width="120" height="26" rx="5" fill="#fff" stroke="#10B981" stroke-width="1.3"/><text x="100" y="182" text-anchor="middle" class="a-n">Validar XML na SEFAZ</text></g>
+                  <g id="aN4"><rect x="40" y="204" width="120" height="26" rx="5" fill="#fff" stroke="#10B981" stroke-width="1.3"/><text x="100" y="220" text-anchor="middle" class="a-n">Escriturar NF no ERP</text></g>
+                  <g id="aN5"><rect x="40" y="242" width="120" height="26" rx="5" fill="#fff" stroke="#8B5CF6" stroke-width="1.3"/><text x="100" y="258" text-anchor="middle" class="a-n">Programar pagamento</text></g>
+                  <circle cx="100" cy="290" r="8" fill="#FDECEC" stroke="#D9363E" stroke-width="2.8"/>
+
+                  <line x1="18" y1="306" x2="242" y2="306" stroke="#EEF2F7"/>
+                  <g id="aLg1"><circle cx="24" cy="319" r="4" fill="#3B82F6"/><text x="32" y="322" class="a-s">Almoxarifado</text></g>
+                  <g id="aLg2"><circle cx="134" cy="319" r="4" fill="#F59E0B"/><text x="142" y="322" class="a-s">Compras</text></g>
+                  <g id="aLg3"><circle cx="24" cy="337" r="4" fill="#10B981"/><text x="32" y="340" class="a-s">Fiscal</text></g>
+                  <g id="aLg4"><circle cx="134" cy="337" r="4" fill="#8B5CF6"/><text x="142" y="340" class="a-s">Financeiro</text></g>
+                  <rect id="aHl" x="40" y="58" width="120" height="26" rx="7" fill="none" stroke="#22D3EE" stroke-width="2.2" opacity="0"/>
+
+                  <!-- documento -->
+                  <rect x="262" y="8" width="330" height="344" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                  <text x="274" y="25" class="a-s">Manual_Operacional.docx</text>
+                  <rect id="aExpR" x="506" y="13" width="78" height="17" rx="3" fill="#1E3A6E"/>
+                  <text x="545" y="24.5" text-anchor="middle" class="a-s" style="fill:#fff;font-weight:600">Exportar .docx</text>
+                  <line x1="262" y1="36" x2="592" y2="36" stroke="#E2E8F0"/>
+                  <text id="aK" x="274" y="54" class="a-s" style="fill:#3B82F6;font-weight:700;letter-spacing:.12em"></text>
+                  <text id="aTitle" x="274" y="70" style="font-size:12.5px;font-weight:700;fill:#0F172A"></text>
+                  <text id="aMeta" x="274" y="83" class="a-s"></text>
+                  <text id="aS1" x="274" y="102" class="a-h"></text>
+                  <g id="aC1" class="a-hide"><rect x="274" y="108" width="62" height="14" rx="7" fill="#DBEAFE"/><text x="305" y="117.5" text-anchor="middle" class="a-s" style="fill:#1D4ED8;font-weight:600">Almoxarifado</text></g>
+                  <g id="aC2" class="a-hide"><rect x="340" y="108" width="46" height="14" rx="7" fill="#FEF3C7"/><text x="363" y="117.5" text-anchor="middle" class="a-s" style="fill:#B45309;font-weight:600">Compras</text></g>
+                  <g id="aC3" class="a-hide"><rect x="390" y="108" width="38" height="14" rx="7" fill="#D1FAE5"/><text x="409" y="117.5" text-anchor="middle" class="a-s" style="fill:#047857;font-weight:600">Fiscal</text></g>
+                  <g id="aC4" class="a-hide"><rect x="432" y="108" width="52" height="14" rx="7" fill="#EDE9FE"/><text x="458" y="117.5" text-anchor="middle" class="a-s" style="fill:#6D28D9;font-weight:600">Financeiro</text></g>
+                  <text id="aS2" x="274" y="142" class="a-h"></text>
+                  <text id="aP1" x="274" y="157" class="a-p"></text><text id="aO1" x="580" y="157" text-anchor="end" class="a-s" style="fill:#1D4ED8"></text>
+                  <text id="aP2" x="274" y="173" class="a-p"></text><text id="aO2" x="580" y="173" text-anchor="end" class="a-s" style="fill:#1D4ED8"></text>
+                  <text id="aP3" x="274" y="189" class="a-p"></text><text id="aO3" x="580" y="189" text-anchor="end" class="a-s" style="fill:#047857"></text>
+                  <text id="aP4" x="274" y="205" class="a-p"></text><text id="aO4" x="580" y="205" text-anchor="end" class="a-s" style="fill:#047857"></text>
+                  <text id="aP5" x="274" y="221" class="a-p"></text><text id="aO5" x="580" y="221" text-anchor="end" class="a-s" style="fill:#6D28D9"></text>
+                  <text id="aS3" x="274" y="244" class="a-h"></text>
+                  <text id="aR1" x="274" y="259" class="a-p"></text>
+                  <text id="aR2" x="274" y="271" class="a-p"></text>
+                  <text id="aR3" x="274" y="285" class="a-p"></text>
+                  <line x1="274" y1="318" x2="580" y2="318" stroke="#EEF2F7"/>
+                  <text id="aFoot" x="274" y="334" class="a-s"></text>
+                </g>
+
+                <!-- CENA B: agente de IA -->
+                <g id="aSceneB" style="opacity:0">
+                  <rect x="8" y="8" width="170" height="344" rx="6" fill="#1E3A6E"/>
+                  <circle cx="28" cy="30" r="10" fill="url(#aBotG)"/>
+                  <path d="M28 24 L29.6 28.4 L34 30 L29.6 31.6 L28 36 L26.4 31.6 L22 30 L26.4 28.4 Z" fill="#fff"/>
+                  <text x="44" y="28" style="font-size:9.5px;font-weight:700;fill:#fff">Agente de Processos</text>
+                  <text x="44" y="39" class="a-s" style="fill:#93C5FD">Assistente de IA</text>
+                  <text x="18" y="68" class="a-s" style="fill:#93C5FD;font-weight:700;letter-spacing:.12em">BASE DE CONHECIMENTO</text>
+                  <g id="aF1" class="a-hide">
+                    <rect x="18" y="76" width="150" height="30" rx="4" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".15"/>
+                    <rect x="25" y="83" width="12" height="15" rx="2" fill="#3B82F6"/><path d="M28 88 H34 M28 91 H34 M28 94 H32" stroke="#fff" stroke-width="1"/>
+                    <text x="43" y="89" style="font-size:8px;font-weight:600;fill:#fff">Manual_Operacional.docx</text>
+                    <text id="aF1s" x="43" y="100" class="a-s" style="fill:#6EE7B7">Indexado ✓</text>
+                  </g>
+                  <g id="aF2" class="a-hide">
+                    <rect x="18" y="112" width="150" height="30" rx="4" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".15"/>
+                    <rect x="25" y="119" width="12" height="15" rx="2" fill="#F59E0B"/><path d="M28 124 H34 M31 124 V131 M28 131 H34" stroke="#fff" stroke-width="1"/>
+                    <text x="43" y="125" style="font-size:8px;font-weight:600;fill:#fff">Mapeamento_BPMN.bpm</text>
+                    <text id="aF2s" x="43" y="136" class="a-s" style="fill:#6EE7B7">Indexado ✓</text>
+                  </g>
+                  <rect id="aAddR" x="18" y="150" width="150" height="20" rx="4" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 2"/>
+                  <text x="93" y="163" text-anchor="middle" class="a-s" style="fill:#CBD5E1;font-weight:600">+ Adicionar arquivo</text>
+                  <text x="18" y="336" class="a-s" style="fill:#93C5FD">Respostas baseadas só na base</text>
+
+                  <rect x="186" y="8" width="406" height="344" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                  <text x="200" y="26" class="a-t">Dúvidas sobre o processo de recebimento de NF</text>
+                  <line x1="186" y1="36" x2="592" y2="36" stroke="#E2E8F0"/>
+                  <text id="aEmpty" x="389" y="170" text-anchor="middle" class="a-s" style="font-size:9px">Faça uma pergunta sobre o processo</text>
+                  <g id="aMsgs"></g>
+                  <rect x="198" y="316" width="382" height="26" rx="13" fill="#F1F5F9" stroke="#E2E8F0"/>
+                  <text id="aInput" x="212" y="332" class="a-m" style="fill:#94A3B8">Pergunte sobre o processo…</text>
+                  <circle cx="566" cy="329" r="9" fill="#3B82F6"/>
+                  <path d="M562 329 H570 M567 325.5 L570.5 329 L567 332.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- cursor -->
+                <circle class="rip" id="aRip" cx="0" cy="0" r="16"/>
+                <g id="aCur" class="cur" style="transform:translate(300px,200px)">
+                  <path d="M0 0 L0 17 L4.6 12.8 L7.8 20 L10.6 18.8 L7.5 11.8 L13.5 11.8 Z" fill="#0F172A" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="rec-status" id="aStatus">Abrindo o mapeamento…</div>
+            <div class="rec-controls">
+              <svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></svg>
+              <span id="aTime">0:00</span>
+              <div class="rec-progress"><span id="aProg"></span></div>
+              <span id="aTot">0:50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projeto 4: Plano de metas OKR -->
+    <div class="project">
+      <div class="proj-grid rev">
+        <div class="proj-text reveal">
+          <div class="proj-num">04 · Plano de metas com OKR</div>
+          <h3>Plano de metas anual, horizontal, para toda a empresa</h3>
+          <p>Como fiz na Transportadora Nexuslog: o objetivo da empresa é desdobrado em objetivos e resultados-chave (OKR) para cada área, todos alinhados entre si, e acompanhado trimestre a trimestre com o Ciclo PDCA. No fim do ciclo anual, 100% dos objetivos foram alcançados.</p>
+          <dl class="proj-meta">
+            <dt>Origem</dt><dd>Experiência na Transportadora Nexuslog</dd>
+            <dt>Entregas</dt><dd>Plano de metas anual, check-ins trimestrais e planos de ação</dd>
+          </dl>
+          <ul class="checks">
+            <li>Objetivo da empresa desdobrado em 5 áreas e 15 KRs</li>
+            <li>Acompanhamento trimestral com o Ciclo PDCA</li>
+            <li>Desvio identificado vira plano de ação na hora</li>
+            <li>Áreas e metas da animação são exemplos</li>
+          </ul>
+        </div>
+        <div class="flow-card reveal">
+          <div class="rec">
+            <div class="rec-bar">
+              <div class="rec-dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+              <div class="rec-file"><span>Planejamento OKR — </span><b>Plano_de_Metas_2026.xlsx</b></div>
+              <div class="rec-live" id="oLive">REC 00:00</div>
+            </div>
+            <div class="stage" id="oStage">
+              <svg class="okr" id="okr" viewBox="0 0 600 360" role="img" aria-label="Gravação de tela: plano de metas anual com OKR desdobrado do objetivo da empresa para cinco áreas e acompanhado trimestre a trimestre com o Ciclo PDCA">
+                <defs>
+                  <linearGradient id="oG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F7CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+                </defs>
+                <rect width="600" height="360" fill="#F1F4F9"/>
+                <rect x="8" y="8" width="584" height="40" rx="4" fill="#1E3A6E"/>
+                <text x="20" y="23" style="font-size:7.5px;font-weight:700;letter-spacing:.14em;fill:#93C5FD">PLANO DE METAS ANUAL · OKR</text>
+                <text x="20" y="39" style="font-size:12px;font-weight:700;fill:#fff">Planejamento 2026 · toda a empresa</text>
+                <text x="416" y="31" text-anchor="end" style="font-size:7.5px;font-weight:600;fill:#CBD5E1">Trimestre</text>
+                <g id="oTabs"></g>
+
+                <rect x="8" y="54" width="584" height="40" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                <rect x="8" y="54" width="4" height="40" fill="url(#oG)"/>
+                <text x="20" y="68" class="o-k">OBJETIVO DA EMPRESA</text>
+                <text id="oObj" x="20" y="85" style="font-size:10.5px;font-weight:700;fill:#0F172A"></text>
+                <text id="oDone" x="492" y="77.5" text-anchor="end" class="o-hide" style="font-size:8.5px;font-weight:700;fill:#059669">✓ Objetivo atingido</text>
+                <g id="oPdca"></g>
+                <g id="oCons"></g>
+                <g id="oCards"></g>
+
+                <circle class="rip" id="oRip" cx="0" cy="0" r="16"/>
+                <g id="oCur" class="cur" style="transform:translate(300px,220px)">
+                  <path d="M0 0 L0 17 L4.6 12.8 L7.8 20 L10.6 18.8 L7.5 11.8 L13.5 11.8 Z" fill="#0F172A" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="rec-status" id="oStatus">Abrindo o planejamento…</div>
+            <div class="rec-controls">
+              <svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></svg>
+              <span id="oTime">0:00</span>
+              <div class="rec-progress"><span id="oProg"></span></div>
+              <span id="oTot">0:55</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projeto 5: PDCA na rede franqueada Gollog -->
+    <div class="project">
+      <div class="proj-grid">
+        <div class="proj-text reveal">
+          <div class="proj-num">05 · Ciclo PDCA em rede franqueada</div>
+          <h3>Pendências da rede Gollog: de 20.000 para cerca de 5</h3>
+          <p>Na Gol Linhas Aéreas, conduzi o Ciclo PDCA de controle de pendências de toda a rede franqueada Gollog. A cada ciclo, priorizávamos os maiores GAPs, aplicávamos planos de ação nas franquias, medíamos o resultado e padronizávamos o que funcionava — com apresentação mensal à diretoria e à presidência. O número caiu de 20.000 para cerca de 5 e se manteve assim.</p>
+          <dl class="proj-meta">
+            <dt>Origem</dt><dd>Gol Linhas Aéreas · rede franqueada Gollog</dd>
+            <dt>Frentes</dt><dd>Administrativas, operacionais, sistêmicas, regulatórias, cancelamentos, cargas abandonadas, indenizações e baixas não realizadas</dd>
+          </dl>
+          <ul class="checks">
+            <li>PDCA rodando ciclo após ciclo em todas as franquias</li>
+            <li>Prioridade sempre nos maiores GAPs</li>
+            <li>Resultado sustentado depois do projeto</li>
+            <li>Divisão por tipo e status por franquia da animação são ilustrativos</li>
+          </ul>
+        </div>
+        <div class="flow-card reveal">
+          <div class="rec">
+            <div class="rec-bar">
+              <div class="rec-dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+              <div class="rec-file"><span>Excel — </span><b>Controle_Pendencias_Rede_Gollog.xlsx</b></div>
+              <div class="rec-live" id="gLive">REC 00:00</div>
+            </div>
+            <div class="stage" id="gStage">
+              <svg class="gol" id="gol" viewBox="0 0 600 360" role="img" aria-label="Gravação de tela: Ciclo PDCA rodando várias vezes na rede franqueada Gollog até as pendências caírem de 20.000 para 5">
+                <rect width="600" height="360" fill="#F1F4F9"/>
+                <rect x="8" y="8" width="584" height="40" rx="4" fill="#1E3A6E"/>
+                <text x="20" y="23" style="font-size:7.5px;font-weight:700;letter-spacing:.14em;fill:#93C5FD">REDE FRANQUEADA GOLLOG · CICLO PDCA</text>
+                <text x="20" y="39" style="font-size:12px;font-weight:700;fill:#fff">Painel de pendências da rede</text>
+                <text x="580" y="21" text-anchor="end" style="font-size:7px;font-weight:600;fill:#CBD5E1">Total de pendências em aberto</text>
+                <text id="gTot" x="580" y="41" text-anchor="end" style="font-size:17px;font-weight:700;fill:#fff;font-variant-numeric:tabular-nums">20.000</text>
+
+                <!-- PDCA -->
+                <rect x="8" y="54" width="168" height="136" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                <text x="18" y="70" class="g-t">Ciclo PDCA</text>
+                <g id="gWheel"></g>
+                <text id="gPhase" x="92" y="166" text-anchor="middle" class="g-l" style="font-weight:600"></text>
+                <rect id="gBtn" x="40" y="172" width="104" height="14" rx="3" fill="#1E3A6E"/>
+                <text x="92" y="181.5" text-anchor="middle" style="font-size:7.5px;font-weight:600;fill:#fff">Rodar ciclo ▸</text>
+
+                <!-- pendências por tipo -->
+                <rect x="182" y="54" width="410" height="136" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                <text x="192" y="70" class="g-t">Pendências por tipo</text>
+                <g id="gBars"></g>
+
+                <!-- evolução -->
+                <rect x="8" y="196" width="292" height="156" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                <text x="18" y="212" class="g-t">Evolução do total por ciclo</text>
+                <text x="290" y="212" text-anchor="end" class="g-s">escala logarítmica</text>
+                <g id="gAxis"></g>
+                <path id="gLine" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+                <g id="gPts"></g>
+
+                <!-- franquias -->
+                <rect x="306" y="196" width="286" height="156" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                <text x="316" y="212" class="g-t">Franquias da rede</text><text x="582" y="212" text-anchor="end" class="g-s">100 franquias</text>
+                <g id="gGrid"></g>
+                <g id="gLeg"></g>
+
+                <circle class="rip" id="gRip" cx="0" cy="0" r="16"/>
+                <g id="gCur" class="cur" style="transform:translate(300px,200px)">
+                  <path d="M0 0 L0 17 L4.6 12.8 L7.8 20 L10.6 18.8 L7.5 11.8 L13.5 11.8 Z" fill="#0F172A" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="rec-status" id="gStatus">Abrindo o painel da rede…</div>
+            <div class="rec-controls">
+              <svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></svg>
+              <span id="gTime">0:00</span>
+              <div class="rec-progress"><span id="gProg"></span></div>
+              <span id="gTotT">0:50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outros resultados (do currículo) -->
+    <div class="more-grid">
+      <div class="more reveal">
+        <span class="more-co">Gol Linhas Aéreas · Gollog</span>
+        <span class="more-num grad-text">20.000 → 5</span><span class="more-num" style="margin:0"><small>casos de pendências na rede franqueada</small></span>
+        <h4>Ciclo PDCA de pendências</h4>
+        <p>Controle de GAPs e melhoria dos processos da rede franqueada, com resultados apresentados mensalmente à diretoria e à presidência. O resultado se manteve depois.</p>
+      </div>
+      <div class="more reveal">
+        <span class="more-co">Banco BTG Pactual</span>
+        <span class="more-num grad-text">280 processos</span><span class="more-num" style="margin:0"><small>mapeados em BPMN no Bizagi</small></span>
+        <h4>Mapeamento e IA aplicada</h4>
+        <p>Modelagem AS IS e TO BE que sustentou projetos de melhoria, atuação como PMO em squads e automações com agentes de IA.</p>
+      </div>
+      <div class="more reveal">
+        <span class="more-co">Transportadora Nexuslog</span>
+        <span class="more-num grad-text">100% das metas</span><span class="more-num" style="margin:0"><small>atingidas no ciclo anual</small></span>
+        <h4>OKR + PDCA na operação</h4>
+        <p>Planos de metas integrando todos os setores, +90 processos mapeados, +100 POPs (ISO 9001) e dashboards de faturamento, custos e logística.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section class="skills" id="trajetoria">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="kicker">Trajetória</div>
+      <h2>O caminho até aqui.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal"><div class="when">Atual</div><h4>Fundador e consultor <span class="co">· Processosnanet</span></h4><p>Consultoria, treinamentos e mentorias em mapeamento, melhoria e automação de processos, além de dashboards estratégicos.</p></div>
+      <div class="tl reveal"><div class="when">03/2024 — 10/2026</div><h4>Analista de Processos Sênior <span class="co">· Banco BTG Pactual</span></h4><p>280 processos mapeados em BPMN no Bizagi, PMO e facilitação de squads, melhoria contínua, treinamentos e automações com agentes de IA.</p></div>
+      <div class="tl reveal"><div class="when">10/2023 — 03/2024</div><h4>Analista de Processos Sênior <span class="co">· Unimed</span></h4><p>+50 processos mapeados, squads de processos e projetos (PMO), Lean, SIPOC, Kanban, Canvas e controle do SGQ.</p></div>
+      <div class="tl reveal"><div class="when">08/2022 — 08/2023</div><h4>Analista de Processos e Negócios Sênior <span class="co">· BeFly</span></h4><p>+20 projetos internos em Scrum, design de novos produtos para a rede franqueada, dashboards estratégicos e +30 POPs (ISO 9001).</p></div>
+      <div class="tl reveal"><div class="when">02/2021 — 04/2022</div><h4>Analista de Processos Sênior <span class="co">· Transportadora Nexuslog</span></h4><p>+90 processos e +100 POPs, metas por OKR com Ciclo PDCA (100% dos objetivos alcançados) e dashboards de KPIs.</p></div>
+      <div class="tl reveal"><div class="when">04/2020 — 01/2021</div><h4>Analista de Processos Sênior <span class="co">· Transportadora Dellogistic</span></h4><p>Implantação do sistema Totvs do início ao fim, +40 processos mapeados e +30 painéis de dashboards estratégicos.</p></div>
+      <div class="tl reveal"><div class="when">11/2019 — 03/2020</div><h4>Coordenador Administrativo <span class="co">· Franquia Gollog Berrini Express</span></h4><p>Coordenação da equipe e dos processos de qualidade, controle e redução de custos e prospecção comercial.</p></div>
+      <div class="tl reveal"><div class="when">08/2008 — 09/2019</div><h4>Analista Sênior <span class="co">· Gol Linhas Aéreas</span></h4><p>Ciclo PDCA que reduziu as pendências da rede franqueada Gollog de 20.000 para cerca de 5, +150 projetos como PMO e indicadores e dashboards para a diretoria.</p></div>
+      <div class="tl reveal"><div class="when">Formação</div><h4>Logística <span class="co">· Estácio de Sá</span></h4><p>MBA em Administração Estratégica (Estácio de Sá) · Green Belt (FM2S) · Pós-graduação em Lean Six Sigma (FM2S, em andamento) · Aplicações Inteligentes com IA (Asimov Academy, em andamento)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VÍDEO -->
+<section id="video">
+  <div class="container">
+    <div class="video-card reveal">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=6prejYfTNAQ" target="_blank" rel="noopener" aria-label="Assistir ao vídeo Dashboard interativo no YouTube">
+        <img src="https://i.ytimg.com/vi/6prejYfTNAQ/hqdefault.jpg" alt="Miniatura do vídeo Dashboard interativo" loading="lazy">
+        <span class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></span>
+      </a>
+      <div class="video-info">
+        <div class="kicker" style="margin-bottom:0">No meu canal do YouTube</div>
+        <h3>Dashboard interativo</h3>
+        <p>Passo a passo de como o dashboard foi construído e como usar os filtros para encontrar onde estão os prejuízos.</p>
+        <a href="https://www.youtube.com/watch?v=6prejYfTNAQ" target="_blank" rel="noopener" class="btn btn-primary">Assistir no YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" style="padding-top:30px">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div>
+        <div class="kicker">Contato</div>
+        <h2>Vamos conversar sobre o seu processo?</h2>
+        <p>Mande uma mensagem pelo formulário ou fale direto comigo pelos canais abaixo.</p>
+        <div class="links">
+          <a class="link-row" href="https://wa.me/5511998346418?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">
+            <span class="li"><svg viewBox="0 0 24 24" fill="#22D3EE"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></span>
+            <div><small>WhatsApp</small><b>(11) 99834-6418</b></div>
+          </a>
+          <a class="link-row" href="https://www.linkedin.com/in/cleberoscar" target="_blank" rel="noopener">
+            <span class="li"><svg viewBox="0 0 24 24" fill="#22D3EE"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.59V21h-4z"/></svg></span>
+            <div><small>LinkedIn</small><b>linkedin.com/in/cleberoscar</b></div>
+          </a>
+          <a class="link-row" href="https://processosnanet.vercel.app/" target="_blank" rel="noopener">
+            <span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <div><small>Minha consultoria</small><b>processosnanet.vercel.app</b></div>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/watch?v=6prejYfTNAQ" target="_blank" rel="noopener">
+            <span class="li"><svg viewBox="0 0 24 24" fill="#22D3EE"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg></span>
+            <div><small>YouTube</small><b>Vídeo: Dashboard interativo</b></div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <form id="contactForm">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+          <input type="text" name="nome" placeholder="Seu nome" required>
+          <input type="email" name="email" placeholder="Seu e-mail" required>
+          <input type="tel" name="whatsapp" placeholder="WhatsApp (opcional)">
+          <textarea name="mensagem" placeholder="Conte rapidamente sobre o processo ou projeto" required></textarea>
+          <button type="submit" class="btn btn-primary">Enviar mensagem
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-note">Respondo pessoalmente. Sem spam.</p>
+        </form>
+        <div class="form-ok" id="formOk">✓ Mensagem enviada! Vou responder em breve.</div>
+        <p class="form-note" id="formErr" style="display:none;color:#F87171;margin-top:10px">Não foi possível enviar agora. Tente novamente ou me chame no WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container foot">
+    <a href="#" class="logo" style="font-size:18px">
+      <span class="logo-mark ini" style="width:28px;height:28px;font-size:12px">CO</span>
+      <b class="logo-text">Cleber Oscar</b>
+    </a>
+    <div class="foot-links">
+      <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a>
+    </div>
+    <span>© <span id="yr"></span> · Consultor de processos · Processosnanet</span>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a class="wpp" href="https://wa.me/5511998346418?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.1 5.5.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3z"/></svg>
+</a>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 80 + 'ms';
+    io.observe(el);
+  });
+
+  // ---------- Gravação de tela: montagem do mapeamento BPMN ----------
+  (() => {
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('bpmn'); if (!svg) return;
+    const world = $('world'), cur = $('cur'), ghost = $('ghost'), rip = $('rip'), hl = $('palhl');
+    const stage = $('stage'), status = $('recStatus');
+    const live = $('recLive'), tNow = $('recTime'), tTot = $('recTotal'), prog = $('recProg');
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const PAL = { start: 40, task: 82, gw: 124, end: 166, flow: 208, lane: 250, zoom: 322 };
+    const ICON = {
+      start: '<circle r="9" fill="#E8F8EE" stroke="#22A35A" stroke-width="2"/>',
+      task:  '<rect x="-16" y="-10" width="32" height="20" rx="4" fill="#fff" stroke="#4F7CFF" stroke-width="1.5"/>',
+      gw:    '<polygon points="0,-11 11,0 0,11 -11,0" fill="#FFF7E0" stroke="#E0A100" stroke-width="1.5"/>',
+      end:   '<circle r="9" fill="#FDECEC" stroke="#D9363E" stroke-width="3"/>',
+      lane:  '<rect x="-16" y="-11" width="32" height="22" fill="#fff" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3 2"/>'
+    };
+    const CAM_MAX = 600;            // pool ends at x=1190; screen shows 600 units
+    const FIT = 'translate(23px,94px) scale(.48)'; // whole pool in view
+    let pos = [330, 190], cam = 0;
+
+    // ---- primitives ----
+    const moveTo = (x, y, ms = 600) => {
+      cur.style.transitionDuration = ms + 'ms';
+      cur.style.transform = `translate(${x}px,${y}px)`;
+      pos = [x, y];
+      return sleep(ms + 50);
+    };
+    const click = async () => {
+      rip.setAttribute('cx', pos[0]); rip.setAttribute('cy', pos[1]);
+      rip.classList.remove('go'); rip.getBoundingClientRect(); rip.classList.add('go');
+      await sleep(200);
+    };
+    const pick = k => {
+      if (!k) { hl.setAttribute('opacity', 0); return; }
+      hl.setAttribute('y', PAL[k] - 18); hl.setAttribute('opacity', 1);
+    };
+    const say = txt => { status.textContent = txt; };
+    const show = id => $(id).classList.add('on');
+    const setCam = (x, ms) => {
+      cam = Math.max(0, Math.min(CAM_MAX, x));
+      world.style.transition = ms ? `transform ${ms}ms cubic-bezier(.45,.05,.25,1)` : 'none';
+      world.style.transform = `translate(${-cam}px,0px)`;
+    };
+    const pan = async x => { say('Rolando a área de trabalho →'); setCam(x, 900); await sleep(950); };
+    const ensure = async wx => { if (wx - cam > 560) await pan(wx - 300); };
+    const sx = wx => wx - cam;      // world x -> screen x
+
+    // labels: "linha 1|linha 2" become centered tspans
+    const lines = t => {
+      const parts = t.dataset.text.split('|'), n = parts.length;
+      const x = t.getAttribute('x'), y = +t.getAttribute('y');
+      t.textContent = '';
+      return parts.map((p, i) => {
+        const s = document.createElementNS(NS, 'tspan');
+        s.setAttribute('x', x); s.setAttribute('y', y + (i - (n - 1) / 2) * 12.5);
+        t.appendChild(s); return [s, p];
+      });
+    };
+    const type = async (id, speed = 26) => {
+      for (const [s, p] of lines($(id)))
+        for (let i = 1; i <= p.length; i++) { s.textContent = p.slice(0, i); await sleep(speed); }
+    };
+    const fill = t => lines(t).forEach(([s, p]) => { s.textContent = p; });
+
+    const draw = async id => {
+      const p = $(id), L = p.getTotalLength();
+      p.style.transition = 'none';
+      p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.opacity = 1;
+      p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset .55s ease';
+      p.style.strokeDashoffset = 0;
+      await sleep(570);
+      p.classList.add('done');
+    };
+
+    // ---- actions ----
+    async function place(kind, wx, wy, el, txt, msg) {
+      await ensure(wx);
+      say(msg);
+      await moveTo(23, PAL[kind], 500); pick(kind); await click();
+      ghost.innerHTML = ICON[kind];
+      await moveTo(sx(wx), wy, 700);
+      ghost.innerHTML = ''; pick(null); await click();
+      show(el); await sleep(180);
+      if (txt) await type(txt);
+      await sleep(200);
+    }
+    async function connect(f, a, b, msg, lbl) {
+      await ensure(Math.max(a[0], b[0]));
+      say(msg);
+      await moveTo(23, PAL.flow, 500); pick('flow'); await click();
+      await moveTo(sx(a[0]), a[1], 550); pick(null); await click();
+      const d = draw(f);
+      await moveTo(sx(b[0]), b[1], 550);
+      await d;
+      if (lbl) await type(lbl);
+      await sleep(120);
+    }
+
+    async function script() {
+      say('Inserindo piscina e raias');
+      await moveTo(23, PAL.lane, 550); pick('lane'); await click();
+      ghost.innerHTML = ICON.lane;
+      await moveTo(330, 180, 800);
+      ghost.innerHTML = ''; pick(null); await click();
+      show('pool'); await sleep(300);
+      say('Nomeando o processo e as raias');
+      await type('t-pool', 22);
+      await type('t-l1'); await type('t-l2'); await type('t-l3'); await type('t-l4');
+
+      await place('start', 140, 52, 'e-start', 't-start', 'Evento de início · Almoxarifado');
+      await place('task', 239, 52, 'e-t1', 't-t1', 'Tarefa · Receber mercadoria e nota fiscal');
+      await connect('f1', [154, 52], [183, 52], 'Fluxo de sequência');
+      await place('task', 384, 52, 'e-t2', 't-t2', 'Tarefa · Conferir NF x pedido de compra');
+      await connect('f2', [295, 52], [328, 52], 'Fluxo de sequência');
+      await place('gw', 490, 52, 'e-g1', 't-g1', 'Gateway exclusivo · Divergência?');
+      await connect('f3', [440, 52], [468, 52], 'Fluxo de sequência');
+
+      await place('task', 490, 137, 'e-t3', 't-t3', 'Tarefa · Notificar fornecedor (Compras)');
+      await connect('f4', [490, 74], [490, 114], 'Caminho “Sim”: há divergência', 't-sim1');
+      await place('end', 604, 137, 'e-end1', 't-end1', 'Evento de fim · NF recusada');
+      await connect('f5', [546, 137], [590, 137], 'Fluxo de sequência');
+
+      await place('task', 670, 222, 'e-t4', 't-t4', 'Tarefa · Validar XML na SEFAZ (Fiscal)');
+      await connect('f6', [512, 52], [670, 199], 'Caminho “Não”: segue para o Fiscal', 't-nao1');
+      await place('gw', 790, 222, 'e-g2', 't-g2', 'Gateway exclusivo · NF válida?');
+      await connect('f7', [726, 222], [768, 222], 'Fluxo de sequência');
+      await place('task', 790, 137, 'e-t5', 't-t5', 'Tarefa · Solicitar carta de correção');
+      await connect('f8', [790, 200], [790, 160], 'Caminho “Não”: NF com erro', 't-nao2');
+      await place('end', 910, 137, 'e-end2', 't-end2', 'Evento de fim · Aguarda correção');
+      await connect('f9', [846, 137], [896, 137], 'Fluxo de sequência');
+
+      await place('task', 910, 222, 'e-t6', 't-t6', 'Tarefa · Escriturar NF no ERP');
+      await connect('f10', [812, 222], [854, 222], 'Caminho “Sim”: NF válida', 't-sim2');
+      await place('task', 1040, 307, 'e-t7', 't-t7', 'Tarefa · Programar pagamento (Financeiro)');
+      await connect('f11', [966, 222], [1040, 284], 'Fluxo de sequência');
+      await place('end', 1150, 307, 'e-end3', 't-end3', 'Evento de fim · NF lançada');
+      await connect('f12', [1096, 307], [1136, 307], 'Fluxo de sequência');
+
+      say('Ajustando à tela');
+      await moveTo(23, PAL.zoom, 650); await click();
+      world.style.transition = 'transform 1.1s cubic-bezier(.45,.05,.25,1)';
+      world.style.transform = FIT;
+      await sleep(1150);
+      await moveTo(575, 345, 600);
+      say('Processo de recebimento de nota mapeado ✓ Pronto para melhoria e automação');
+    }
+
+    function reset() {
+      svg.querySelectorAll('.el').forEach(e => e.classList.remove('on'));
+      svg.querySelectorAll('[data-text]').forEach(t => { t.textContent = ''; });
+      svg.querySelectorAll('.flow').forEach(p => { p.classList.remove('done'); p.style.transition = 'none'; p.style.opacity = 0; });
+      ghost.innerHTML = ''; pick(null); setCam(0, 0);
+    }
+    function finalState() {
+      svg.querySelectorAll('.el').forEach(e => e.classList.add('on'));
+      svg.querySelectorAll('[data-text]').forEach(fill);
+      svg.querySelectorAll('.flow').forEach(p => { p.style.opacity = 1; p.classList.add('done'); });
+      world.style.transform = FIT;
+      cur.style.transform = 'translate(575px,345px)';
+      say('Processo de recebimento de nota mapeado ✓');
+    }
+
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    let t0 = performance.now(), total = 62;
+    tTot.textContent = fmt(total);
+    (function tick() {
+      const s = (performance.now() - t0) / 1000;
+      tNow.textContent = fmt(Math.min(s, total));
+      live.textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      prog.style.width = Math.min(100, s / total * 100) + '%';
+      requestAnimationFrame(tick);
+    })();
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
+
+    (async function loop() {
+      for (;;) {
+        reset(); t0 = performance.now();
+        await sleep(500);
+        await script();
+        await sleep(3500);
+        total = Math.round((performance.now() - t0) / 1000); tTot.textContent = fmt(total);
+        stage.classList.add('fade'); await sleep(500);
+        reset(); await moveTo(330, 190, 10);
+        stage.classList.remove('fade');
+      }
+    })();
+  })();
+
+  // ---------- Gravação de tela: dashboard interativo ----------
+  (() => {
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('dash'); if (!svg) return;
+    const el = (tag, attrs, parent, text) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+    const kbrl = v => 'R$ ' + (v / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mil';
+
+    const SET = ['Expedição', 'SAC', 'Logística', 'Agente', 'Faturamento', 'Comercial'];
+    const ABR = ['Exp', 'SAC', 'Log', 'Agt', 'Fat', 'Com'];
+    const COR = ['#F59E0B', '#EF4444', '#3B82F6', '#10B981', '#8B5CF6', '#64748B'];
+    const PRA = ['São Paulo', 'Rio de Janeiro', 'Belo Horizonte', 'Curitiba', 'Porto Alegre'];
+    const MES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'];
+    const MES_L = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'];
+    const YRS = [2025, 2026];
+
+    // ---- dados de exemplo (determinísticos) ----
+    function data(y, m) {
+      let s = 1000 + y * 31 + m * 97;
+      const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const w = [1.3, 1.1, 1, .8, .6, .4];
+      const casos = SET.map((_, i) => Math.round((6 + r() * 30) * w[i]));
+      const vals = casos.map(c => c * (140 + r() * 260));
+      const total = vals.reduce((a, b) => a + b, 0);
+      const pw = PRA.map((_, i) => (1.6 - i * .28) * (.7 + r() * .6));
+      const ps = pw.reduce((a, b) => a + b, 0);
+      return { casos, vals, total, nCasos: casos.reduce((a, b) => a + b, 0), pracas: pw.map(p => total * .8 * p / ps) };
+    }
+
+    // ---- montar elementos ----
+    const yearsG = $('dYears'), monthsG = $('dMonths');
+    const yBtn = YRS.map((y, i) => {
+      const g = el('g', {}, yearsG);
+      const rc = el('rect', { x: 274 + i * 36, y: 29, width: 32, height: 14, rx: 2 }, g);
+      const t = el('text', { x: 290 + i * 36, y: 39, 'text-anchor': 'middle', class: 'd-btn' }, g, y);
+      return { rc, t, cx: 290 + i * 36, cy: 36 };
+    });
+    const mBtn = MES.map((m, i) => {
+      const g = el('g', {}, monthsG);
+      const rc = el('rect', { x: 358 + i * 37, y: 29, width: 34, height: 14, rx: 2 }, g);
+      const t = el('text', { x: 375 + i * 37, y: 39, 'text-anchor': 'middle', class: 'd-btn' }, g, m);
+      return { rc, t, cx: 375 + i * 37, cy: 36 };
+    });
+    const setSel = (arr, idx) => arr.forEach((b, i) => {
+      b.rc.setAttribute('fill', i === idx ? '#3B82F6' : '#E2E8F0');
+      b.rc.setAttribute('fill-opacity', i === idx ? 1 : .18);
+      b.t.setAttribute('fill', i === idx ? '#fff' : '#CBD5E1');
+    });
+
+    const C = 2 * Math.PI * 34;
+    const segs = SET.map((_, i) => el('circle', { cx: 230, cy: 130, r: 34, fill: 'none', stroke: COR[i], 'stroke-width': 14 }, $('dDonut')));
+    SET.forEach((s, i) => {
+      el('rect', { x: 280, y: 89 + i * 14, width: 7, height: 7, rx: 1.5, fill: COR[i] }, $('dLegend'));
+      el('text', { x: 291, y: 96 + i * 14, class: 'd-lg' }, $('dLegend'), s);
+    });
+
+    const cols = SET.map((_, i) => {
+      const x = 381 + i * 34.5;
+      const rc = el('rect', { x, y: 168, width: 20, height: 0, rx: 2, fill: i === 0 ? '#0EA5B7' : '#5EC8D6' }, $('dCols'));
+      const t = el('text', { x: x + 10, y: 164, 'text-anchor': 'middle', class: 'd-v' }, $('dCols'));
+      el('text', { x: x + 10, y: 180, 'text-anchor': 'middle', class: 'd-ax' }, $('dCols'), ABR[i]);
+      return { rc, t };
+    });
+
+    const PX = SET.map((_, i) => 44 + i * 49);
+    const pts = SET.map((s, i) => {
+      const c = el('circle', { cx: PX[i], cy: 322, r: 3.5, fill: '#fff', stroke: '#2563EB', 'stroke-width': 2 }, $('dPts'));
+      const tag = el('text', { x: PX[i], y: 300, 'text-anchor': 'middle', class: 'd-v' }, $('dPts'));
+      el('text', { x: PX[i], y: 337, 'text-anchor': 'middle', class: 'd-ax' }, $('dPts'), s);
+      return { c, tag };
+    });
+
+    const bars = PRA.map((p, i) => {
+      const cy = 233 + i * 24;
+      el('text', { x: 324, y: cy + 3.5, class: 'd-lg' }, $('dBars'), p);
+      el('rect', { x: 394, y: cy - 6, width: 136, height: 12, rx: 2, fill: '#F1F5F9' }, $('dBars'));
+      const rc = el('rect', { x: 394, y: cy - 6, width: 0, height: 12, rx: 2, fill: '#DC2626' }, $('dBars'));
+      const t = el('text', { x: 398, y: cy + 3.5, class: 'd-v' }, $('dBars'));
+      return { rc, t, cy };
+    });
+
+    // ---- desenhar estado (interpolável) ----
+    function paint(d) {
+      $('dTotal').textContent = brl(d.total);
+      $('dCasos').textContent = Math.round(d.nCasos);
+      $('dTicket').textContent = 'Ticket médio: ' + brl(d.total / Math.max(1, d.nCasos));
+      $('dDonutC').textContent = Math.round(d.nCasos);
+      let acc = 0;
+      segs.forEach((s, i) => {
+        const len = C * d.casos[i] / d.nCasos;
+        s.setAttribute('stroke-dasharray', `${Math.max(0, len - 1.2)} ${C}`);
+        s.setAttribute('stroke-dashoffset', -acc);
+        acc += len;
+      });
+      cols.forEach((c, i) => {
+        const pct = d.vals[i] / d.total, h = pct * 190;
+        c.rc.setAttribute('y', 168 - h); c.rc.setAttribute('height', h);
+        c.t.setAttribute('y', 164 - h); c.t.textContent = (pct * 100).toFixed(1).replace('.', ',') + '%';
+      });
+      const max = Math.max(...d.vals) * 1.1;
+      const Y = d.vals.map(v => 322 - v / max * 78);
+      const line = PX.map((x, i) => (i ? 'L' : 'M') + x + ' ' + Y[i].toFixed(1)).join(' ');
+      $('dLine').setAttribute('d', line);
+      $('dArea').setAttribute('d', line + ` L${PX[5]} 322 L${PX[0]} 322 Z`);
+      pts.forEach((p, i) => {
+        p.c.setAttribute('cy', Y[i]);
+        p.tag.setAttribute('y', Y[i] - 8); p.tag.textContent = kbrl(d.vals[i]);
+      });
+      const pm = Math.max(...d.pracas);
+      bars.forEach((b, i) => {
+        const w = d.pracas[i] / pm * 100;
+        b.rc.setAttribute('width', w);
+        b.t.setAttribute('x', 394 + w + 4); b.t.textContent = brl(d.pracas[i]);
+      });
+    }
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const mix = (a, b, t) => ({
+      total: lerp(a.total, b.total, t), nCasos: lerp(a.nCasos, b.nCasos, t),
+      casos: a.casos.map((v, i) => lerp(v, b.casos[i], t)),
+      vals: a.vals.map((v, i) => lerp(v, b.vals[i], t)),
+      pracas: a.pracas.map((v, i) => lerp(v, b.pracas[i], t))
+    });
+    let now = null;
+    function go(target, ms = 900) {
+      const from = now || mix(target, target, 0);
+      const t0 = performance.now();
+      return new Promise(res => {
+        (function f(t) {
+          const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
+          now = mix(from, target, e); paint(now);
+          k < 1 ? requestAnimationFrame(f) : res();
+        })(t0);
+      });
+    }
+
+    // ---- cursor ----
+    const cur = $('dCur'), rip = $('dRip');
+    let pos = [300, 250];
+    const moveTo = (x, y, ms = 650) => {
+      cur.style.transitionDuration = ms + 'ms';
+      cur.style.transform = `translate(${x}px,${y}px)`; pos = [x, y];
+      return sleep(ms + 50);
+    };
+    const click = async () => {
+      rip.setAttribute('cx', pos[0]); rip.setAttribute('cy', pos[1]);
+      rip.classList.remove('go'); rip.getBoundingClientRect(); rip.classList.add('go');
+      await sleep(180);
+    };
+    const say = t => { $('dStatus').textContent = t; };
+
+    // ---- relógio do vídeo ----
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    let t0 = performance.now(), total = 32;
+    (function tick() {
+      const s = (performance.now() - t0) / 1000;
+      $('dTime').textContent = fmt(Math.min(s, total));
+      $('dLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      $('dProg').style.width = Math.min(100, s / total * 100) + '%';
+      requestAnimationFrame(tick);
+    })();
+
+    let Y = 1, M = 0;
+    setSel(yBtn, Y); setSel(mBtn, M);
+    now = data(YRS[Y], M); paint(now);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { say('Filtro: ' + MES_L[M] + '/' + YRS[Y]); return; }
+
+    const steps = [['m', 1], ['m', 2], ['hover', 0], ['m', 3], ['m', 4], ['y', 0], ['m', 0], ['m', 2], ['hover', 0], ['y', 1], ['m', 0]];
+    (async function loop() {
+      await sleep(800);
+      for (;;) {
+        t0 = performance.now();
+        for (const [k, v] of steps) {
+          if (k === 'm') {
+            const b = mBtn[v];
+            say('Selecionando o mês: ' + MES_L[v]);
+            await moveTo(b.cx, b.cy); await click();
+            M = v; setSel(mBtn, M);
+            say('Filtro aplicado: ' + MES_L[M] + '/' + YRS[Y] + ' · indicadores atualizados');
+            await go(data(YRS[Y], M)); await sleep(1300);
+          } else if (k === 'y') {
+            const b = yBtn[v];
+            say('Trocando o ano para ' + YRS[v]);
+            await moveTo(b.cx, b.cy); await click();
+            Y = v; setSel(yBtn, Y);
+            say('Filtro aplicado: ' + MES_L[M] + '/' + YRS[Y] + ' · indicadores atualizados');
+            await go(data(YRS[Y], M)); await sleep(1300);
+          } else {
+            const d = now, top = d.pracas.indexOf(Math.max(...d.pracas));
+            say('Analisando: ' + PRA[top] + ' concentra o maior prejuízo do período');
+            await moveTo(394 + 90, bars[top].cy, 700);
+            bars[top].rc.setAttribute('fill', '#B91C1C');
+            await sleep(1600);
+            bars[top].rc.setAttribute('fill', '#DC2626');
+          }
+        }
+        total = Math.round((performance.now() - t0) / 1000);
+        $('dTot').textContent = fmt(total);
+      }
+    })();
+  })();
+
+  // ---------- Gravação de tela: manual operacional + agente de IA ----------
+  (() => {
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('agent'); if (!svg) return;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const el = (tag, attrs, parent, text) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    const cur = $('aCur'), rip = $('aRip'), hl = $('aHl'), stage = $('aStage');
+    const sceneA = $('aSceneA'), sceneB = $('aSceneB'), msgs = $('aMsgs'), input = $('aInput');
+    const say = t => { $('aStatus').textContent = t; };
+    const on = id => $(id).classList.add('on');
+
+    let pos = [300, 200];
+    const moveTo = (x, y, ms = 650) => {
+      cur.style.transitionDuration = ms + 'ms';
+      cur.style.transform = `translate(${x}px,${y}px)`; pos = [x, y];
+      return sleep(ms + 50);
+    };
+    const click = async () => {
+      rip.setAttribute('cx', pos[0]); rip.setAttribute('cy', pos[1]);
+      rip.classList.remove('go'); rip.getBoundingClientRect(); rip.classList.add('go');
+      await sleep(180);
+    };
+    const press = async id => { const r = $(id), f = r.getAttribute('fill'); r.setAttribute('fill', '#22D3EE'); await sleep(160); r.setAttribute('fill', f); };
+    const type = async (node, txt, speed = 18) => {
+      for (let i = 1; i <= txt.length; i++) { node.textContent = txt.slice(0, i); await sleep(speed); }
+    };
+    const mark = id => {
+      if (!id) { hl.setAttribute('opacity', 0); return; }
+      const b = $(id).getBBox();
+      hl.setAttribute('x', b.x - 4); hl.setAttribute('y', b.y - 4);
+      hl.setAttribute('width', b.width + 8); hl.setAttribute('height', b.height + 8);
+      hl.setAttribute('opacity', 1);
+    };
+    const setFile = (app, file) => { $('aApp').textContent = app + ' — '; $('aFile').textContent = file; };
+
+    // ---- conteúdo do manual (vem do mapeamento) ----
+    const STEPS = [
+      ['aN1', '2.1  Receber mercadoria e nota fiscal', 'Almoxarifado'],
+      ['aN2', '2.2  Conferir NF x pedido de compra', 'Almoxarifado'],
+      ['aN3', '2.3  Validar o XML na SEFAZ', 'Fiscal'],
+      ['aN4', '2.4  Escriturar a NF no ERP', 'Fiscal'],
+      ['aN5', '2.5  Programar o pagamento', 'Financeiro']
+    ];
+    const DOC_IDS = ['aK', 'aTitle', 'aMeta', 'aS1', 'aS2', 'aS3', 'aR1', 'aR2', 'aR3', 'aFoot', 'aP1', 'aP2', 'aP3', 'aP4', 'aP5', 'aO1', 'aO2', 'aO3', 'aO4', 'aO5'];
+    const DOC = {
+      aK: 'MANUAL OPERACIONAL', aTitle: 'Recebimento de Nota Fiscal',
+      aMeta: 'Versão 1.0 · gerado a partir do mapeamento BPMN',
+      aS1: '1. Responsáveis', aS2: '2. Passo a passo', aS3: '3. Regras de decisão',
+      aR1: '• Divergência NF x pedido? Sim → Compras notifica',
+      aR2: '   o fornecedor e a NF é recusada.',
+      aR3: '• Não → segue para a validação do XML (Fiscal).',
+      aFoot: 'Fonte: Mapeamento_BPMN.bpm · 6 etapas · 4 áreas'
+    };
+
+    async function playA() {
+      setFile('Gerador de manual', 'Manual_Operacional.docx');
+      say('Mapeamento BPMN pronto · 6 etapas em 4 áreas');
+      await moveTo(210, 22, 800); await click(); await press('aGenR');
+      say('Gerando o manual operacional a partir do mapeamento');
+      await type($('aK'), DOC.aK, 14); await type($('aTitle'), DOC.aTitle, 22); await type($('aMeta'), DOC.aMeta, 10);
+      say('Responsáveis: as raias do mapeamento');
+      await type($('aS1'), DOC.aS1);
+      for (let i = 1; i <= 4; i++) { mark('aLg' + i); on('aC' + i); await sleep(380); }
+      await type($('aS2'), DOC.aS2);
+      for (let i = 0; i < STEPS.length; i++) {
+        const [node, txt, owner] = STEPS[i];
+        mark(node); say('Etapa ' + txt.slice(0, 3) + ' · ' + owner);
+        await sleep(250);
+        await type($('aP' + (i + 1)), txt, 16);
+        $('aO' + (i + 1)).textContent = owner;
+        await sleep(300);
+      }
+      say('Regras de decisão: os gateways do mapeamento');
+      await type($('aS3'), DOC.aS3);
+      mark('aGw'); await sleep(300); await type($('aR1'), DOC.aR1, 14);
+      mark('aN2b'); await type($('aR2'), DOC.aR2, 14);
+      mark('aN3'); await type($('aR3'), DOC.aR3, 14);
+      mark(null); await type($('aFoot'), DOC.aFoot, 10);
+      await moveTo(545, 22, 800); await click(); await press('aExpR');
+      say('Exportando Manual_Operacional.docx…'); await sleep(800);
+      say('Manual operacional pronto ✓ vira a base do agente de IA');
+    }
+
+    // ---- cena do agente ----
+    function addUser(text, y) {
+      const g = el('g', { class: 'a-hide' }, msgs);
+      const r = el('rect', { y, height: 22, rx: 11, fill: '#3B82F6' }, g);
+      const t = el('text', { x: 570, y: y + 14.5, 'text-anchor': 'end', class: 'a-m', style: 'fill:#fff' }, g, text);
+      const w = t.getComputedTextLength() + 20;
+      r.setAttribute('x', 580 - w); r.setAttribute('width', w);
+      g.getBoundingClientRect(); g.classList.add('on');
+    }
+    async function addBot(lines, src, y) {
+      const g = el('g', {}, msgs);
+      el('circle', { cx: 206, cy: y + 11, r: 8, fill: 'url(#aBotG)' }, g);
+      el('path', { d: `M206 ${y + 6.5} l1.2 3.3 3.3 1.2 -3.3 1.2 -1.2 3.3 -1.2 -3.3 -3.3 -1.2 3.3 -1.2z`, fill: '#fff' }, g);
+      // digitando…
+      const dots = el('g', {}, g);
+      el('rect', { x: 220, y, width: 40, height: 22, rx: 11, fill: '#F1F5F9' }, dots);
+      const ds = [0, 1, 2].map(i => el('circle', { cx: 231 + i * 9, cy: y + 11, r: 2.4, fill: '#94A3B8' }, dots));
+      for (let k = 0; k < 9; k++) { ds.forEach((d, i) => d.setAttribute('opacity', i === k % 3 ? 1 : .35)); await sleep(170); }
+      dots.remove();
+      const h = lines.length * 12 + 12;
+      const bub = el('rect', { x: 220, y, height: h, rx: 9, fill: '#F1F5F9' }, g);
+      const ts = lines.map((_, i) => el('text', { x: 230, y: y + 16 + i * 12, class: 'a-m' }, g));
+      let w = 0;
+      ts.forEach((t, i) => { t.textContent = lines[i]; w = Math.max(w, t.getComputedTextLength()); t.textContent = ''; });
+      bub.setAttribute('width', w + 20);
+      for (let i = 0; i < lines.length; i++) await type(ts[i], lines[i], 13);
+      const s = el('text', { x: 222, y: y + h + 11, class: 'a-s a-hide', style: 'fill:#2563EB;font-weight:600' }, g, src);
+      s.getBoundingClientRect(); s.classList.add('on');
+      return h;
+    }
+    async function ask(q, lines, src, y) {
+      await moveTo(390, 329, 700); await click();
+      input.textContent = ''; input.style.fill = '#1E293B';
+      say('Digitando a pergunta');
+      await type(input, q, 26);
+      await moveTo(566, 329, 500); await click();
+      input.textContent = 'Pergunte sobre o processo…'; input.style.fill = '#94A3B8';
+      $('aEmpty').style.opacity = 0;
+      addUser(q, y);
+      say('Agente consultando o manual e o mapeamento…');
+      const h = await addBot(lines, src, y + 32);
+      say('Resposta com a etapa de origem ✓');
+      await sleep(1400);
+      return y + 32 + h + 24;
+    }
+
+    async function playB() {
+      setFile('Agente de IA', 'Agente de Processos');
+      say('Criando o agente de processos');
+      await moveTo(93, 160, 800); await click(); await press('aAddR');
+      say('Adicionando o manual e o mapeamento à base de conhecimento');
+      for (const n of [1, 2]) {
+        $('aF' + n + 's').textContent = 'Indexando…'; on('aF' + n);
+        await sleep(700); $('aF' + n + 's').textContent = 'Indexado ✓'; await sleep(250);
+      }
+      let y = 48;
+      y = await ask('Quem é responsável por validar o XML da nota?',
+        ['A validação do XML na SEFAZ é feita pela área Fiscal,', 'na etapa 2.3. Depois dela, o próprio Fiscal escritura', 'a NF no ERP (etapa 2.4).'],
+        'Fonte: Manual Operacional · etapas 2.3 e 2.4', y);
+      await ask('E se a NF vier diferente do pedido de compra?',
+        ['Se houver divergência entre a NF e o pedido, a área', 'de Compras notifica o fornecedor e a nota é recusada', '(regra de decisão do item 3).'],
+        'Fonte: Mapeamento BPMN · gateway “Divergência?”', y);
+      say('Agente respondendo com base no manual e no mapeamento ✓');
+    }
+
+    function reset() {
+      DOC_IDS.forEach(id => { $(id).textContent = ''; });
+      ['aC1', 'aC2', 'aC3', 'aC4', 'aF1', 'aF2'].forEach(id => $(id).classList.remove('on'));
+      mark(null); msgs.innerHTML = ''; $('aEmpty').style.opacity = 1;
+      input.textContent = 'Pergunte sobre o processo…'; input.style.fill = '#94A3B8';
+      sceneA.style.opacity = 1; sceneB.style.opacity = 0;
+    }
+    function finalState() {
+      reset();
+      Object.keys(DOC).forEach(id => { $(id).textContent = DOC[id]; });
+      STEPS.forEach(([, txt, owner], i) => { $('aP' + (i + 1)).textContent = txt; $('aO' + (i + 1)).textContent = owner; });
+      ['aC1', 'aC2', 'aC3', 'aC4'].forEach(on);
+      cur.style.transform = 'translate(560px,330px)';
+      say('Manual operacional gerado a partir do mapeamento ✓');
+    }
+
+    // ---- relógio do vídeo ----
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    let t0 = performance.now(), total = 50;
+    (function tick() {
+      const s = (performance.now() - t0) / 1000;
+      $('aTime').textContent = fmt(Math.min(s, total));
+      $('aLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      $('aProg').style.width = Math.min(100, s / total * 100) + '%';
+      requestAnimationFrame(tick);
+    })();
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
+
+    (async function loop() {
+      for (;;) {
+        reset(); t0 = performance.now();
+        await sleep(600);
+        await playA();
+        await sleep(2200);
+        stage.classList.add('fade'); await sleep(450);
+        sceneA.style.opacity = 0; sceneB.style.opacity = 1; await moveTo(300, 220, 10);
+        stage.classList.remove('fade'); await sleep(400);
+        await playB();
+        await sleep(3500);
+        total = Math.round((performance.now() - t0) / 1000); $('aTot').textContent = fmt(total);
+        stage.classList.add('fade'); await sleep(500);
+        reset(); await moveTo(300, 200, 10);
+        stage.classList.remove('fade');
+      }
+    })();
+  })();
+
+  // ---------- Gravação de tela: plano de metas OKR ----------
+  (() => {
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('okr'); if (!svg) return;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const el = (tag, attrs, parent, text) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    const type = async (node, txt, speed = 18) => {
+      for (let i = 1; i <= txt.length; i++) { node.textContent = txt.slice(0, i); await sleep(speed); }
+    };
+    const say = t => { $('oStatus').textContent = t; };
+
+    // ---- dados de exemplo ----
+    const OBJ = 'Crescer com rentabilidade e excelência operacional';
+    const AREAS = [
+      { n: 'Comercial',  c: '#3B82F6', o: ['Ampliar a carteira', 'de clientes'], k: ['Faturamento +15%', '+40 novos clientes', 'Conversão de 25%'] },
+      { n: 'Operação',   c: '#10B981', o: ['Operar sem', 'retrabalho'], k: ['Retrabalho abaixo de 2%', '100% dos POPs revisados', '98% das entregas no SLA'] },
+      { n: 'Logística',  c: '#06B6D4', o: ['Entregar mais', 'rápido e barato'], k: ['Lead time -20%', 'Custo por entrega -10%', 'Avarias abaixo de 0,5%'] },
+      { n: 'Financeiro', c: '#8B5CF6', o: ['Garantir margem', 'saudável'], k: ['Margem EBITDA de 18%', 'Inadimplência < 3%', 'Fechamento em D+3'] },
+      { n: 'Pessoas',    c: '#EC4899', o: ['Time capacitado', 'e engajado'], k: ['40h de treino/pessoa', 'Turnover abaixo de 8%', 'eNPS acima de 60'] }
+    ];
+    const Q = [
+      [[28, 22, 30], [25, 35, 27], [15, 20, 24], [26, 30, 22], [25, 28, 30]],
+      [[52, 48, 55], [50, 60, 54], [34, 38, 40], [51, 55, 49], [50, 52, 57]],
+      [[76, 74, 78], [75, 80, 77], [70, 72, 74], [76, 78, 75], [74, 77, 80]],
+      AREAS.map(() => [100, 100, 100])
+    ];
+
+    // ---- abas de trimestre ----
+    const tabs = ['Q1', 'Q2', 'Q3', 'Q4'].map((q, i) => {
+      const g = el('g', {}, $('oTabs'));
+      const rc = el('rect', { x: 424 + i * 40, y: 19, width: 36, height: 18, rx: 3 }, g);
+      const t = el('text', { x: 442 + i * 40, y: 31, 'text-anchor': 'middle', class: 'o-btn' }, g, q);
+      return { rc, t, cx: 442 + i * 40, cy: 28 };
+    });
+    const setTab = idx => tabs.forEach((b, i) => {
+      b.rc.setAttribute('fill', i === idx ? '#3B82F6' : '#E2E8F0');
+      b.rc.setAttribute('fill-opacity', i === idx ? 1 : .18);
+      b.t.setAttribute('fill', i === idx ? '#fff' : '#CBD5E1');
+    });
+
+    // ---- PDCA ----
+    const pills = ['P', 'D', 'C', 'A'].map((p, i) => {
+      const rc = el('rect', { x: 500 + i * 21, y: 66, width: 18, height: 16, rx: 4 }, $('oPdca'));
+      const t = el('text', { x: 509 + i * 21, y: 77, 'text-anchor': 'middle', class: 'o-btn' }, $('oPdca'), p);
+      return { rc, t };
+    });
+    const phase = k => pills.forEach((p, i) => {
+      const lit = k === 'all' || 'PDCA'[i] === k;
+      p.rc.setAttribute('fill', lit ? '#3B82F6' : '#EEF2F7');
+      p.t.setAttribute('fill', lit ? '#fff' : '#64748B');
+    });
+
+    // ---- cartões das áreas ----
+    const cards = AREAS.map((a, i) => {
+      const x = 8 + i * 118, cx = x + 56;
+      const con = el('path', { class: 'o-con', d: `M300 94 V103 H${cx} V112` }, $('oCons'));
+      const g = el('g', { class: 'o-hide' }, $('oCards'));
+      el('rect', { x, y: 112, width: 112, height: 240, rx: 6, fill: '#fff', stroke: '#E2E8F0' }, g);
+      el('rect', { x, y: 112, width: 112, height: 22, rx: 6, fill: a.c }, g);
+      el('rect', { x, y: 124, width: 112, height: 10, fill: a.c }, g);
+      el('text', { x: x + 8, y: 127, style: 'font-size:9px;font-weight:700;fill:#fff' }, g, a.n);
+      el('text', { x: x + 8, y: 148, class: 'o-k' }, g, 'OBJETIVO');
+      const o = [160, 171].map(y => el('text', { x: x + 8, y, class: 'o-ob' }, g));
+      el('line', { x1: x + 8, y1: 180, x2: x + 104, y2: 180, stroke: '#EEF2F7' }, g);
+      el('text', { x: x + 8, y: 193, class: 'o-k' }, g, 'KEY RESULTS');
+      const krs = a.k.map((_, j) => {
+        const y0 = 208 + j * 40;
+        const lbl = el('text', { x: x + 8, y: y0, class: 'o-kr' }, g);
+        const gb = el('g', { class: 'o-hide' }, g);
+        el('rect', { x: x + 8, y: y0 + 6, width: 72, height: 6, rx: 3, fill: '#EEF2F7' }, gb);
+        const bar = el('rect', { x: x + 8, y: y0 + 6, width: 0, height: 6, rx: 3, fill: a.c }, gb);
+        const pct = el('text', { x: x + 104, y: y0 + 12, 'text-anchor': 'end', class: 'o-v' }, gb, '0%');
+        return { lbl, gb, bar, pct };
+      });
+      const chip = el('g', { class: 'o-hide' }, g);
+      const chipR = el('rect', { x: x + 8, y: 320, width: 96, height: 18, rx: 9 }, chip);
+      const chipT = el('text', { x: cx, y: 332, 'text-anchor': 'middle', style: 'font-size:7.5px;font-weight:700' }, chip);
+      return { g, con, o, krs, chip, chipR, chipT, cx, a };
+    });
+    const setChip = (c, kind) => {
+      const S = { ok: ['#D1FAE5', '#047857', 'No ritmo'], warn: ['#FEF3C7', '#B45309', 'Atenção · plano de ação'], done: ['#D1FAE5', '#047857', 'Concluído ✓'] }[kind];
+      c.chipR.setAttribute('fill', S[0]); c.chipT.setAttribute('fill', S[1]); c.chipT.textContent = S[2];
+      c.chip.classList.add('on');
+    };
+
+    // ---- barras (interpoladas) ----
+    let now = AREAS.map(() => [0, 0, 0]);
+    function paint(m) {
+      cards.forEach((c, i) => c.krs.forEach((k, j) => {
+        k.bar.setAttribute('width', 72 * m[i][j] / 100);
+        k.pct.textContent = Math.round(m[i][j]) + '%';
+      }));
+    }
+    function go(target, ms = 1100) {
+      const from = now.map(r => r.slice()), t0 = performance.now();
+      return new Promise(res => {
+        (function f(t) {
+          const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
+          now = from.map((r, i) => r.map((v, j) => v + (target[i][j] - v) * e)); paint(now);
+          k < 1 ? requestAnimationFrame(f) : res();
+        })(t0);
+      });
+    }
+    const drawCon = async p => {
+      const L = p.getTotalLength();
+      p.style.transition = 'none'; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.opacity = 1;
+      p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset .45s ease'; p.style.strokeDashoffset = 0;
+      await sleep(450);
+    };
+
+    // ---- cursor ----
+    const cur = $('oCur'), rip = $('oRip');
+    let pos = [300, 220];
+    const moveTo = (x, y, ms = 650) => {
+      cur.style.transitionDuration = ms + 'ms';
+      cur.style.transform = `translate(${x}px,${y}px)`; pos = [x, y];
+      return sleep(ms + 50);
+    };
+    const click = async () => {
+      rip.setAttribute('cx', pos[0]); rip.setAttribute('cy', pos[1]);
+      rip.classList.remove('go'); rip.getBoundingClientRect(); rip.classList.add('go');
+      await sleep(180);
+    };
+
+    async function plan() {
+      phase('P');
+      say('Plan · definindo o objetivo anual da empresa');
+      await moveTo(150, 80, 800); await click();
+      await type($('oObj'), OBJ, 24);
+      await sleep(400);
+      for (const c of cards) {
+        say('Desdobrando o objetivo para ' + c.a.n);
+        await drawCon(c.con);
+        c.g.classList.add('on');
+        await moveTo(c.cx, 150, 500);
+        await type(c.o[0], c.a.o[0], 14); await type(c.o[1], c.a.o[1], 14);
+        for (let j = 0; j < 3; j++) { await type(c.krs[j].lbl, c.a.k[j], 10); c.krs[j].gb.classList.add('on'); }
+        await sleep(150);
+      }
+      say('Plano horizontal pronto · 5 áreas e 15 KRs alinhados ao objetivo');
+      await sleep(1600);
+    }
+
+    async function year() {
+      for (let q = 0; q < 4; q++) {
+        const b = tabs[q];
+        say(`Abrindo o ${q + 1}º trimestre`);
+        await moveTo(b.cx, b.cy, 700); await click(); setTab(q);
+        phase('D'); say(`Do · execução do ${q + 1}º trimestre`);
+        await go(Q[q]);
+        phase('C'); say(q < 3 ? `Check · check-in do ${q + 1}º trimestre` : 'Check · fechamento do ciclo anual');
+        const exp = 25 * (q + 1);
+        let late = null;
+        cards.forEach((c, i) => {
+          const avg = Q[q][i].reduce((s, v) => s + v, 0) / 3;
+          if (q === 3) setChip(c, 'done');
+          else if (avg < exp - 8) { setChip(c, 'warn'); late = c; }
+          else setChip(c, 'ok');
+        });
+        await sleep(1300);
+        phase('A');
+        if (late) {
+          say(`Act · ${late.a.n} abaixo do ritmo → plano de ação`);
+          await moveTo(late.cx, 329, 700); await click();
+          await sleep(1700);
+        } else if (q === 2) {
+          say('Act · plano de ação funcionou: todas as áreas no ritmo'); await sleep(1500);
+        } else if (q < 3) {
+          say('Act · sem desvios, segue o plano'); await sleep(1100);
+        }
+      }
+      phase('all'); $('oDone').classList.add('on');
+      say('Ciclo anual concluído ✓ 100% dos objetivos atingidos');
+    }
+
+    function reset() {
+      $('oObj').textContent = ''; $('oDone').classList.remove('on');
+      cards.forEach(c => {
+        c.g.classList.remove('on'); c.chip.classList.remove('on');
+        c.o.forEach(t => { t.textContent = ''; });
+        c.krs.forEach(k => { k.lbl.textContent = ''; k.gb.classList.remove('on'); });
+        c.con.style.transition = 'none'; c.con.style.opacity = 0;
+      });
+      now = AREAS.map(() => [0, 0, 0]); paint(now);
+      setTab(-1); phase(null);
+    }
+    function finalState() {
+      reset();
+      $('oObj').textContent = OBJ; $('oDone').classList.add('on');
+      cards.forEach(c => {
+        c.g.classList.add('on'); c.con.style.opacity = 1; c.con.style.strokeDasharray = 'none';
+        c.o.forEach((t, i) => { t.textContent = c.a.o[i]; });
+        c.krs.forEach((k, j) => { k.lbl.textContent = c.a.k[j]; k.gb.classList.add('on'); });
+        setChip(c, 'done');
+      });
+      now = Q[3]; paint(now); setTab(3); phase('all');
+      cur.style.transform = 'translate(560px,330px)';
+      say('Ciclo anual concluído ✓ 100% dos objetivos atingidos');
+    }
+
+    // ---- relógio do vídeo ----
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    let t0 = performance.now(), total = 55;
+    (function tick() {
+      const s = (performance.now() - t0) / 1000;
+      $('oTime').textContent = fmt(Math.min(s, total));
+      $('oLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      $('oProg').style.width = Math.min(100, s / total * 100) + '%';
+      requestAnimationFrame(tick);
+    })();
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
+
+    const stage = $('oStage');
+    (async function loop() {
+      for (;;) {
+        reset(); t0 = performance.now();
+        await sleep(600);
+        await plan();
+        await year();
+        await sleep(3800);
+        total = Math.round((performance.now() - t0) / 1000); $('oTot').textContent = fmt(total);
+        stage.classList.add('fade'); await sleep(500);
+        reset(); await moveTo(300, 220, 10);
+        stage.classList.remove('fade');
+      }
+    })();
+  })();
+
+  // ---------- Gravação de tela: PDCA na rede franqueada Gollog ----------
+  (() => {
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('gol'); if (!svg) return;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const el = (tag, attrs, parent, text) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    const num = v => Math.round(v).toLocaleString('pt-BR');
+    const say = t => { $('gStatus').textContent = t; };
+
+    // ---- dados: total real do currículo (20.000 → 5); divisão por tipo ilustrativa ----
+    const CAT = ['Administrativas', 'Operacionais', 'Sistêmicas', 'Regulatórias', 'Cancelamentos', 'Cargas abandonadas', 'Indenizações', 'Baixas não realizadas'];
+    const INIT = [4200, 3800, 3100, 1900, 2300, 1500, 1200, 2000];
+    const TOT = [20000, 12400, 7100, 3600, 1500, 480, 120, 30, 5];
+    const LAST = [1, 1, 0, 1, 0, 1, 1, 0];
+    const top2 = v => v.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(p => p[1]);
+    const STATES = [INIT], FOCUS = [null];
+    for (let c = 1; c < TOT.length; c++) {
+      const prev = STATES[c - 1], f = top2(prev);
+      FOCUS.push(f);
+      if (c === TOT.length - 1) { STATES.push(LAST); break; }
+      const raw = prev.map((v, i) => v * (f.includes(i) ? .55 : 1.1));
+      const s = raw.reduce((a, b) => a + b, 0);
+      const v = raw.map(x => Math.round(x * TOT[c] / s));
+      const diff = TOT[c] - v.reduce((a, b) => a + b, 0);
+      v[v.indexOf(Math.max(...v))] += diff;
+      STATES.push(v);
+    }
+    const CRIT = [85, 65, 45, 28, 15, 5, 2, 0, 0], AMB = [15, 30, 40, 42, 35, 25, 12, 5, 0];
+
+    // ---- roda PDCA ----
+    const CX = 92, CY = 112, R1 = 22, R2 = 40;
+    const pt = (r, a) => [CX + r * Math.cos(a * Math.PI / 180), CY + r * Math.sin(a * Math.PI / 180)].map(n => n.toFixed(2)).join(' ');
+    const PH = [['P', 'Planejar', -90], ['D', 'Executar', 0], ['C', 'Checar', 90], ['A', 'Agir', 180]];
+    const quads = PH.map(([k, , a0]) => {
+      const a1 = a0 + 90, g0 = a0 + 2, g1 = a1 - 2;
+      const q = el('path', { class: 'g-q', d: `M${pt(R2, g0)} A${R2} ${R2} 0 0 1 ${pt(R2, g1)} L${pt(R1, g1)} A${R1} ${R1} 0 0 0 ${pt(R1, g0)} Z` }, $('gWheel'));
+      const m = a0 + 45, [lx, ly] = pt(31, m).split(' ').map(Number);
+      const t = el('text', { x: lx, y: ly + 3.5, 'text-anchor': 'middle', style: 'font-size:10px;font-weight:700' }, $('gWheel'), k);
+      return { q, t };
+    });
+    el('text', { x: CX, y: CY - 2, 'text-anchor': 'middle', class: 'g-s' }, $('gWheel'), 'Ciclo');
+    const cyc = el('text', { x: CX, y: CY + 10, 'text-anchor': 'middle', style: 'font-size:12px;font-weight:700;fill:#0F172A' }, $('gWheel'), '0');
+    const phase = k => {
+      quads.forEach((p, i) => {
+        const lit = k === 'all' || PH[i][0] === k;
+        p.q.setAttribute('fill', lit ? '#3B82F6' : '#E2E8F0');
+        p.t.setAttribute('fill', lit ? '#fff' : '#64748B');
+      });
+      $('gPhase').textContent = k === 'all' ? 'Padrão mantido ✓' : k ? PH.find(p => p[0] === k)[1] : '';
+    };
+
+    // ---- barras por tipo ----
+    const MAXW = 240, MAXV = Math.max(...INIT);
+    const bars = CAT.map((c, i) => {
+      const y = 84 + i * 13.5;
+      const hl = el('rect', { x: 186, y: y - 7, width: 402, height: 12.5, rx: 3, fill: '#DBEAFE', opacity: 0, class: 'g-hl' }, $('gBars'));
+      el('text', { x: 192, y: y + 3, class: 'g-l' }, $('gBars'), c);
+      el('rect', { x: 296, y: y - 4.5, width: MAXW, height: 9, rx: 2, fill: '#F1F5F9' }, $('gBars'));
+      const r = el('rect', { x: 296, y: y - 4.5, width: 0, height: 9, rx: 2, fill: '#DC2626' }, $('gBars'));
+      const t = el('text', { x: 584, y: y + 3, 'text-anchor': 'end', class: 'g-v' }, $('gBars'));
+      return { hl, r, t, y };
+    });
+
+    // ---- gráfico (log) ----
+    const LX = c => 46 + c * 30, LY = v => 330 - Math.log10(Math.max(1, v)) / Math.log10(20000) * 100;
+    [[20000, '20 mil'], [1000, '1 mil'], [100, '100'], [10, '10'], [1, '1']].forEach(([v, l]) => {
+      el('line', { x1: 46, y1: LY(v), x2: 290, y2: LY(v), stroke: '#EEF2F7' }, $('gAxis'));
+      el('text', { x: 40, y: LY(v) + 2.5, 'text-anchor': 'end', class: 'g-s' }, $('gAxis'), l);
+    });
+    TOT.forEach((_, c) => el('text', { x: LX(c), y: 343, 'text-anchor': 'middle', class: 'g-s' }, $('gAxis'), c ? String(c) : 'Início'));
+    let line = [], lastTag = null;
+    function addPoint(c) {
+      line.push([LX(c), LY(TOT[c])]);
+      $('gLine').setAttribute('d', line.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1].toFixed(1)).join(' '));
+      el('circle', { cx: LX(c), cy: LY(TOT[c]), r: 3, fill: '#fff', stroke: '#2563EB', 'stroke-width': 2 }, $('gPts'));
+      if (lastTag) lastTag.remove();
+      lastTag = el('text', { x: LX(c) + (c > 6 ? -4 : 5), y: LY(TOT[c]) - 6, 'text-anchor': c > 6 ? 'end' : 'start', class: 'g-v' }, $('gPts'), num(TOT[c]));
+    }
+
+    // ---- franquias ----
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const order = Array.from({ length: 100 }, (_, i) => i).sort(() => rnd() - .5);
+    const cells = Array.from({ length: 100 }, (_, k) =>
+      el('rect', { x: 318 + (k % 20) * 13.4, y: 222 + Math.floor(k / 20) * 15, width: 11, height: 11, rx: 2, class: 'g-f' }, $('gGrid')));
+    const LEG = [['#DC2626', 'Crítica'], ['#F59E0B', 'Em tratamento'], ['#10B981', 'Controlada']];
+    const legT = LEG.map(([c, l], i) => {
+      el('rect', { x: 322 + i * 88, y: 312, width: 9, height: 9, rx: 2, fill: c }, $('gLeg'));
+      return el('text', { x: 335 + i * 88, y: 319.5, class: 'g-l' }, $('gLeg'), l);
+    });
+    el('text', { x: 322, y: 340, class: 'g-s' }, $('gLeg'), 'Status de cada franquia, atualizado a cada ciclo');
+    function setGrid(c) {
+      const cr = CRIT[c], am = AMB[c];
+      order.forEach((cell, p) => cells[cell].setAttribute('fill', p < cr ? LEG[0][0] : p < cr + am ? LEG[1][0] : LEG[2][0]));
+      const n = [cr, am, 100 - cr - am];
+      legT.forEach((t, i) => { t.textContent = LEG[i][1] + ' · ' + n[i]; });
+    }
+
+    // ---- números interpolados ----
+    let now = { v: INIT.slice(), t: 20000 };
+    function paint(s) {
+      bars.forEach((b, i) => {
+        b.r.setAttribute('width', MAXW * s.v[i] / MAXV);
+        b.r.setAttribute('fill', s.v[i] < 50 ? '#10B981' : s.v[i] < 600 ? '#F59E0B' : '#DC2626');
+        b.t.textContent = num(s.v[i]);
+      });
+      $('gTot').textContent = num(s.t);
+    }
+    function go(c, ms) {
+      const from = { v: now.v.slice(), t: now.t }, to = { v: STATES[c], t: TOT[c] }, t0 = performance.now();
+      return new Promise(res => {
+        (function f(t) {
+          const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
+          now = { v: from.v.map((x, i) => x + (to.v[i] - x) * e), t: from.t + (to.t - from.t) * e };
+          paint(now);
+          k < 1 ? requestAnimationFrame(f) : res();
+        })(t0);
+      });
+    }
+
+    // ---- cursor ----
+    const cur = $('gCur'), rip = $('gRip');
+    let pos = [300, 200];
+    const moveTo = (x, y, ms = 600) => {
+      cur.style.transitionDuration = ms + 'ms';
+      cur.style.transform = `translate(${x}px,${y}px)`; pos = [x, y];
+      return sleep(ms + 50);
+    };
+    const click = async () => {
+      rip.setAttribute('cx', pos[0]); rip.setAttribute('cy', pos[1]);
+      rip.classList.remove('go'); rip.getBoundingClientRect(); rip.classList.add('go');
+      await sleep(180);
+    };
+
+    async function cycle(c) {
+      const s = c <= 3 ? 1 : .6;
+      await moveTo(92, 179, 600 * s); await click();
+      const b = $('gBtn'); b.setAttribute('fill', '#3B82F6'); await sleep(140); b.setAttribute('fill', '#1E3A6E');
+      cyc.textContent = c;
+      const f = FOCUS[c];
+      phase('P'); f.forEach(i => bars[i].hl.setAttribute('opacity', 1));
+      say(`Plan · ciclo ${c}: foco nos maiores GAPs — ${CAT[f[0]]} e ${CAT[f[1]]}`);
+      await moveTo(300 + MAXW * now.v[f[0]] / MAXV * .5, bars[f[0]].y, 600 * s);
+      await sleep(1000 * s);
+      phase('D'); say('Do · planos de ação aplicados em todas as franquias');
+      await moveTo(450, 258, 600 * s); setGrid(c);
+      await sleep(900 * s);
+      phase('C'); say(`Check · pendências caem para ${num(TOT[c])}`);
+      await go(c, 1000 * s); addPoint(c);
+      await moveTo(LX(c), LY(TOT[c]), 500 * s);
+      await sleep(600 * s);
+      phase('A'); f.forEach(i => bars[i].hl.setAttribute('opacity', 0));
+      say(c < TOT.length - 1 ? 'Act · padroniza o que funcionou e treina a rede' : 'Act · processo padronizado em toda a rede');
+      await sleep(900 * s);
+    }
+
+    function reset() {
+      now = { v: INIT.slice(), t: 20000 }; paint(now);
+      bars.forEach(b => b.hl.setAttribute('opacity', 0));
+      $('gPts').innerHTML = ''; line = []; lastTag = null; addPoint(0);
+      setGrid(0); phase(null); cyc.textContent = '0';
+      $('gTot').style.fill = '#fff';
+    }
+    function finalState() {
+      reset();
+      for (let c = 1; c < TOT.length; c++) addPoint(c);
+      now = { v: STATES[TOT.length - 1], t: 5 }; paint(now);
+      setGrid(TOT.length - 1); phase('all'); cyc.textContent = TOT.length - 1;
+      $('gTot').style.fill = '#6EE7B7';
+      cur.style.transform = 'translate(560px,330px)';
+      say('Pendências da rede: de 20.000 para 5 ✓');
+    }
+
+    // ---- relógio do vídeo ----
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    let t0 = performance.now(), total = 50;
+    (function tick() {
+      const s = (performance.now() - t0) / 1000;
+      $('gTime').textContent = fmt(Math.min(s, total));
+      $('gLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      $('gProg').style.width = Math.min(100, s / total * 100) + '%';
+      requestAnimationFrame(tick);
+    })();
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
+
+    const stage = $('gStage');
+    (async function loop() {
+      for (;;) {
+        reset(); t0 = performance.now();
+        say('Rede franqueada Gollog · 20.000 pendências em aberto');
+        await sleep(1800);
+        for (let c = 1; c < TOT.length; c++) await cycle(c);
+        phase('all'); $('gTot').style.fill = '#6EE7B7';
+        say('Pendências da rede: de 20.000 para 5 ✓ resultado mantido depois');
+        await moveTo(560, 330, 700);
+        await sleep(4000);
+        total = Math.round((performance.now() - t0) / 1000); $('gTotT').textContent = fmt(total);
+        stage.classList.add('fade'); await sleep(500);
+        reset(); await moveTo(300, 200, 10);
+        stage.classList.remove('fade');
+      }
+    })();
+  })();
+
+  // Formulário de contato → e-mail via FormSubmit (mesmo código do site da Processosnanet)
+  const LEAD_EMAIL = '42036fe0753293516673bd5b223372ec';
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const err = document.getElementById('formErr');
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) return; // bot
+    err.style.display = 'none';
+    btn.disabled = true;
+    const label = btn.innerHTML;
+    btn.textContent = 'Enviando...';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + LEAD_EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          'Nome': data.nome,
+          'email': data.email,
+          'WhatsApp': data.whatsapp || '-',
+          'Mensagem': data.mensagem,
+          _replyto: data.email,
+          _subject: 'Novo contato pelo portfólio: ' + data.nome,
+          _template: 'table'
+        })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.success === false || out.success === 'false') throw new Error(out.message || res.status);
+      form.style.display = 'none';
+      document.getElementById('formOk').style.display = 'block';
+    } catch (ex) {
+      console.error('Falha no envio do formulário:', ex);
+      err.style.display = 'block';
+      btn.disabled = false;
+      btn.innerHTML = label;
+    }
+  });
+</script>
+</body>
+</html>
