@@ -386,6 +386,23 @@
   .gol .rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
   .gol .rip.go{animation:rip .45s ease-out}
 
+  /* Gravação de tela: implantação de sistemas */
+  .impl{display:block;width:100%;height:auto}
+  .impl text{font-family:'Inter',system-ui,sans-serif}
+  .impl .i-h{font-size:9.5px;font-weight:700;fill:#1E293B}
+  .impl .i-t2{font-size:8.5px;font-weight:700;fill:#1E293B}
+  .impl .i-s{font-size:7.5px;fill:#64748B}
+  .impl .i-l{font-size:8px;fill:#1E293B}
+  .impl .i-n{font-size:8px;font-weight:700}
+  .impl .i-sl{font-size:7.5px}
+  .impl .i-f{transition:opacity .35s ease}
+  .impl .i-sc{transition:opacity .4s ease}
+  .impl rect,.impl circle{transition:fill .3s ease}
+  .impl .i-today{transition:transform .6s ease}
+  .impl .cur{transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+  .impl .rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+  .impl .rip.go{animation:rip .45s ease-out}
+
   /* Responsive */
   @media (max-width:980px){
     .hero-grid,.hero-grid.me,.about,.proj-grid,.proj-grid.rev,.cta-box,.video-card{grid-template-columns:1fr}
@@ -1064,6 +1081,61 @@
               <span id="gTime">0:00</span>
               <div class="rec-progress"><span id="gProg"></span></div>
               <span id="gTotT">0:50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projeto 6: Implantação de sistemas -->
+    <div class="project">
+      <div class="proj-grid rev">
+        <div class="proj-text reveal">
+          <div class="proj-num">06 · Implantação de sistemas</div>
+          <h3>Implantação de sistemas, do squad ao resultado</h3>
+          <p>O ciclo que uso para implantar sistemas: squads de processos e projetos com brainstorming, mapeamento AS-IS e TO-BE em BPMN, Lean Inception para levantar melhorias e definir o MVP, gestão à vista com prazos e responsáveis para todos os times e, no fim, dashboards de acompanhamento e a documentação final do projeto.</p>
+          <dl class="proj-meta">
+            <dt>Experiência</dt><dd>Squads, PMO e implantação de sistemas de gestão em diferentes empresas</dd>
+            <dt>Ferramentas</dt><dd>BPMN, Lean Inception, quadro de gestão à vista e dashboards</dd>
+          </dl>
+          <ul class="checks">
+            <li>Todos os times enxergam prazos, responsáveis e o próximo passo</li>
+            <li>Melhorias priorizadas viram o MVP do sistema</li>
+            <li>Entrega com indicadores e documentação final</li>
+            <li>Etapas e números da animação são ilustrativos</li>
+          </ul>
+        </div>
+        <div class="flow-card reveal">
+          <div class="rec">
+            <div class="rec-bar">
+              <div class="rec-dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+              <div class="rec-file"><span>Projeto — </span><b>Implantacao_Novo_Sistema</b></div>
+              <div class="rec-live" id="iLive">REC 00:00</div>
+            </div>
+            <div class="stage" id="iStage">
+              <svg class="impl" id="impl" viewBox="0 0 600 360" role="img" aria-label="Gravação de tela: ciclo de implantação de sistema com squads e brainstorming, mapeamento BPMN, Lean Inception, quadro de gestão à vista e resultado com dashboards e documentação">
+                <defs>
+                  <marker id="iArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker>
+                </defs>
+                <rect width="600" height="360" fill="#F1F4F9"/>
+                <rect x="8" y="8" width="584" height="36" rx="4" fill="#1E3A6E"/>
+                <text x="20" y="22" style="font-size:7px;font-weight:700;letter-spacing:.14em;fill:#93C5FD">IMPLANTAÇÃO DE SISTEMA · CICLO COMPLETO DO PROJETO</text>
+                <text x="20" y="37" style="font-size:11.5px;font-weight:700;fill:#fff">Projeto: novo sistema de gestão</text>
+                <g id="iSteps"></g>
+                <rect x="8" y="88" width="584" height="264" rx="6" fill="#fff" stroke="#E2E8F0"/>
+                <g id="iScenes"></g>
+                <circle class="rip" id="iRip" cx="0" cy="0" r="16"/>
+                <g id="iCur" class="cur" style="transform:translate(300px,220px)">
+                  <path d="M0 0 L0 17 L4.6 12.8 L7.8 20 L10.6 18.8 L7.5 11.8 L13.5 11.8 Z" fill="#0F172A" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="rec-status" id="iStatus">Abrindo o projeto…</div>
+            <div class="rec-controls">
+              <svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></svg>
+              <span id="iTime">0:00</span>
+              <div class="rec-progress"><span id="iProg"></span></div>
+              <span id="iTot">1:10</span>
             </div>
           </div>
         </div>
@@ -2254,6 +2326,386 @@
         stage.classList.add('fade'); await sleep(500);
         reset(); await moveTo(300, 200, 10);
         stage.classList.remove('fade');
+      }
+    })();
+  })();
+
+  // ---------- Gravação de tela: implantação de sistemas ----------
+  (() => {
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('impl'); if (!svg) return;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const el = (tag, attrs, parent, text) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    const say = t => { $('iStatus').textContent = t; };
+    const on = n => { n.style.opacity = 1; }, off = n => { n.style.opacity = 0; };
+    const fadeG = parent => el('g', { class: 'i-f', style: 'opacity:0' }, parent);
+    const lines2 = (g, x, y, txt, attrs = {}) => txt.split('|').forEach((t, i) => el('text', Object.assign({ x, y: y + i * 10 }, attrs), g, t));
+
+    // ---- cursor ----
+    const cur = $('iCur'), rip = $('iRip');
+    let pos = [300, 220];
+    const moveTo = (x, y, ms = 550) => {
+      cur.style.transitionDuration = ms + 'ms';
+      cur.style.transform = `translate(${x}px,${y}px)`; pos = [x, y];
+      return sleep(ms + 50);
+    };
+    const click = async () => {
+      rip.setAttribute('cx', pos[0]); rip.setAttribute('cy', pos[1]);
+      rip.classList.remove('go'); rip.getBoundingClientRect(); rip.classList.add('go');
+      await sleep(170);
+    };
+
+    // ---- etapas no topo ----
+    const STEPS = ['Squads', 'BPMN', 'Lean Inception', 'Gestão à vista', 'Resultado'];
+    const sx = i => 70 + i * 115;
+    STEPS.forEach((_, i) => { if (i) el('line', { x1: sx(i - 1) + 11, y1: 61, x2: sx(i) - 11, y2: 61, stroke: '#CBD5E1', 'stroke-width': 1.5 }, $('iSteps')); });
+    const stp = STEPS.map((s, i) => ({
+      c: el('circle', { cx: sx(i), cy: 61, r: 9, 'stroke-width': 1.5 }, $('iSteps')),
+      n: el('text', { x: sx(i), y: 64, 'text-anchor': 'middle', class: 'i-n' }, $('iSteps')),
+      l: el('text', { x: sx(i), y: 81, 'text-anchor': 'middle', class: 'i-sl' }, $('iSteps'), s)
+    }));
+    const setStep = k => stp.forEach((p, i) => {
+      const done = i < k, act = i === k;
+      p.c.setAttribute('fill', done ? '#10B981' : act ? '#3B82F6' : '#fff');
+      p.c.setAttribute('stroke', done ? '#10B981' : act ? '#3B82F6' : '#CBD5E1');
+      p.n.textContent = done ? '✓' : String(i + 1);
+      p.n.setAttribute('fill', done || act ? '#fff' : '#94A3B8');
+      p.l.setAttribute('fill', act ? '#1E293B' : '#64748B');
+      p.l.setAttribute('font-weight', act ? 700 : 500);
+    });
+
+    const root = $('iScenes');
+    const scenes = [0, 1, 2, 3, 4].map(() => el('g', { class: 'i-sc', style: 'opacity:0' }, root));
+    const title = (g, t, sub) => {
+      el('text', { x: 20, y: 105, class: 'i-h' }, g, t);
+      if (sub) el('text', { x: 584, y: 105, 'text-anchor': 'end', class: 'i-s' }, g, sub);
+    };
+
+    // ===== Cena 1: squad + brainstorming =====
+    const s1 = scenes[0];
+    title(s1, 'Reunião do squad de processos e projetos', 'Brainstorming com as áreas');
+    el('ellipse', { cx: 112, cy: 226, rx: 56, ry: 28, fill: '#E2E8F0' }, s1);
+    el('text', { x: 112, y: 229, 'text-anchor': 'middle', class: 'i-s', style: 'font-weight:700' }, s1, 'Squad');
+    const PEOPLE = [['PR', 'Processos', '#3B82F6', 112, 168], ['TI', 'TI', '#8B5CF6', 176, 196], ['OP', 'Operação', '#10B981', 176, 256], ['FI', 'Financeiro', '#F59E0B', 112, 284], ['CO', 'Comercial', '#EC4899', 48, 256], ['QA', 'Qualidade', '#06B6D4', 48, 196]];
+    const avatars = PEOPLE.map(([ini, role, c, x, y]) => {
+      const g = fadeG(s1);
+      el('circle', { cx: x, cy: y, r: 12, fill: c }, g);
+      el('text', { x, y: y + 3, 'text-anchor': 'middle', style: 'font-size:7.5px;font-weight:700;fill:#fff' }, g, ini);
+      el('text', { x, y: y + 22, 'text-anchor': 'middle', class: 'i-s' }, g, role);
+      return g;
+    });
+    el('rect', { x: 214, y: 114, width: 370, height: 232, rx: 6, fill: '#F8FAFC', stroke: '#E2E8F0' }, s1);
+    el('text', { x: 224, y: 128, class: 'i-t2' }, s1, 'Quadro de ideias');
+    const NOTES = [['Retrabalho no|cadastro', '#FEF08A', 5], ['Planilhas|paralelas', '#FBCFE8', 3], ['Aprovação por|e-mail', '#BFDBFE', 4], ['Sistemas sem|integração', '#FEF08A', 6], ['Relatórios|manuais', '#BBF7D0', 2], ['Sem rastreio|de status', '#FBCFE8', 4]];
+    const notes = NOTES.map(([t, c, v], i) => {
+      const x = 224 + (i % 3) * 120, y = 136 + Math.floor(i / 3) * 58;
+      const g = fadeG(s1);
+      el('rect', { x: x + 1.5, y: y + 1.5, width: 108, height: 50, rx: 3, fill: '#000', 'fill-opacity': .06 }, g);
+      el('rect', { x, y, width: 108, height: 50, rx: 3, fill: c }, g);
+      lines2(g, x + 8, y + 16, t, { class: 'i-l', style: 'font-weight:600' });
+      const dots = Array.from({ length: v }, (_, k) => { const d = el('circle', { cx: x + 12 + k * 9, cy: y + 41, r: 3, fill: '#DC2626', class: 'i-f', style: 'opacity:0' }, g); return d; });
+      return { g, dots, cx: x + 54, cy: y + 25 };
+    });
+    el('text', { x: 224, y: 268, class: 'i-t2' }, s1, 'Prioridades do squad (votação)');
+    const TOP = [['Integrar os sistemas', 6], ['Eliminar retrabalho no cadastro', 5], ['Aprovação dentro do sistema', 4]];
+    const tops = TOP.map(([t, v], i) => {
+      const g = fadeG(s1), y = 286 + i * 18;
+      el('circle', { cx: 230, cy: y - 3, r: 6, fill: '#1E3A6E' }, g);
+      el('text', { x: 230, y: y, 'text-anchor': 'middle', style: 'font-size:7px;font-weight:700;fill:#fff' }, g, i + 1);
+      el('text', { x: 242, y, class: 'i-l' }, g, t);
+      el('text', { x: 574, y, 'text-anchor': 'end', class: 'i-s', style: 'font-weight:700;fill:#DC2626' }, g, v + ' votos');
+      return g;
+    });
+    async function play1() {
+      say('Squad de processos e projetos reunido com as áreas');
+      for (const a of avatars) { on(a); await sleep(230); }
+      say('Brainstorming: cada área traz as dores do processo');
+      for (const n of notes) { await moveTo(n.cx, n.cy, 380); await click(); on(n.g); await sleep(120); }
+      say('Votação para priorizar as melhorias');
+      for (const n of notes) for (const d of n.dots) { on(d); await sleep(55); }
+      await sleep(400);
+      say('Top 3 prioridades definidas pelo squad');
+      for (const t of tops) { on(t); await sleep(320); }
+      await sleep(1300);
+    }
+
+    // ===== Cena 2: BPMN AS-IS -> TO-BE =====
+    const s2 = scenes[1];
+    title(s2, 'Mapeamento em BPMN · AS-IS → TO-BE');
+    const pills = ['AS-IS', 'TO-BE'].map((t, i) => {
+      const r = el('rect', { x: 474 + i * 56, y: 94, width: 52, height: 16, rx: 8 }, s2);
+      const tx = el('text', { x: 500 + i * 56, y: 105, 'text-anchor': 'middle', style: 'font-size:7.5px;font-weight:700' }, s2, t);
+      return { r, tx, cx: 500 + i * 56 };
+    });
+    const setPill = k => pills.forEach((p, i) => { p.r.setAttribute('fill', i === k ? '#1E3A6E' : '#EEF2F7'); p.tx.setAttribute('fill', i === k ? '#fff' : '#64748B'); });
+    el('rect', { x: 20, y: 116, width: 564, height: 188, fill: '#fff', stroke: '#94A3B8' }, s2);
+    el('rect', { x: 20, y: 116, width: 20, height: 188, fill: '#E9EDF4', stroke: '#94A3B8' }, s2);
+    el('line', { x1: 40, y1: 210, x2: 584, y2: 210, stroke: '#CBD5E1' }, s2);
+    el('text', { x: 30, y: 163, 'text-anchor': 'middle', transform: 'rotate(-90 30 163)', class: 'i-s', style: 'font-weight:700' }, s2, 'Solicitante');
+    el('text', { x: 30, y: 257, 'text-anchor': 'middle', transform: 'rotate(-90 30 257)', class: 'i-s', style: 'font-weight:700' }, s2, 'Back-office');
+    const task = (g, x, y, w, t, fill, stroke) => {
+      el('rect', { x, y, width: w, height: 34, rx: 6, fill, stroke, 'stroke-width': 1.3 }, g);
+      lines2(g, x + w / 2, y + 15, t, { 'text-anchor': 'middle', class: 'i-l' });
+    };
+    const flow = (g, d) => el('path', { d, fill: 'none', stroke: '#475569', 'stroke-width': 1.3, 'marker-end': 'url(#iArr)' }, g);
+    const startEv = (g, x, y) => el('circle', { cx: x, cy: y, r: 9, fill: '#E8F8EE', stroke: '#22A35A', 'stroke-width': 1.8 }, g);
+    const endEv = (g, x, y) => el('circle', { cx: x, cy: y, r: 9, fill: '#FDECEC', stroke: '#D9363E', 'stroke-width': 2.8 }, g);
+    const asis = [], pains = [], tobe = [];
+    let g;
+    g = fadeG(s2); startEv(g, 64, 163); flow(g, 'M73 163 H84'); asis.push([g, 64, 163]);
+    g = fadeG(s2); task(g, 84, 146, 86, 'Preencher|planilha', '#fff', '#4F7CFF'); flow(g, 'M170 163 H196'); asis.push([g, 127, 163]);
+    g = fadeG(s2); task(g, 196, 146, 86, 'Enviar por|e-mail', '#fff', '#4F7CFF'); flow(g, 'M282 163 H343 V240'); asis.push([g, 239, 163]);
+    g = fadeG(s2); task(g, 300, 240, 86, 'Redigitar no|sistema', '#fff', '#4F7CFF'); flow(g, 'M386 257 H412'); asis.push([g, 343, 257]);
+    g = fadeG(s2); task(g, 412, 240, 86, 'Aprovar por|e-mail', '#fff', '#4F7CFF'); flow(g, 'M498 257 H521'); asis.push([g, 455, 257]);
+    g = fadeG(s2); endEv(g, 530, 257); asis.push([g, 530, 257]);
+    [[166, 146], [278, 146], [382, 240], [494, 240]].forEach(([x, y]) => {
+      const p = fadeG(s2);
+      el('circle', { cx: x, cy: y, r: 7, fill: '#DC2626' }, p);
+      el('text', { x, y: y + 3, 'text-anchor': 'middle', style: 'font-size:9px;font-weight:700;fill:#fff' }, p, '!');
+      pains.push([p, x, y]);
+    });
+    g = fadeG(s2); startEv(g, 64, 163); flow(g, 'M73 163 H110'); tobe.push([g, 64, 163]);
+    g = fadeG(s2); task(g, 110, 146, 120, 'Abrir solicitação|no sistema', '#ECFDF5', '#10B981'); flow(g, 'M230 163 H360 V240'); tobe.push([g, 170, 163]);
+    g = fadeG(s2); task(g, 300, 240, 120, 'Aprovação|automática', '#ECFDF5', '#10B981');
+    el('text', { x: 360, y: 290, 'text-anchor': 'middle', class: 'i-s', style: 'font-weight:700;fill:#059669' }, g, '⚡ regra no sistema'); flow(g, 'M420 257 H521'); tobe.push([g, 360, 257]);
+    g = fadeG(s2); endEv(g, 530, 257); tobe.push([g, 530, 257]);
+    const cap = el('text', { x: 302, y: 330, 'text-anchor': 'middle', class: 'i-t2' }, s2, '');
+    async function play2() {
+      setPill(0); cap.textContent = '';
+      say('Mapeando o processo atual (AS-IS) em BPMN');
+      for (const [n, x, y] of asis) { await moveTo(x, y, 420); await click(); on(n); await sleep(150); }
+      say('Marcando gargalos e retrabalho no fluxo');
+      for (const [n, x, y] of pains) { await moveTo(x, y, 350); on(n); await sleep(200); }
+      cap.textContent = 'AS-IS: 4 etapas manuais e 4 pontos de retrabalho';
+      await sleep(1500);
+      await moveTo(pills[1].cx, 102, 600); await click(); setPill(1);
+      [...asis, ...pains].forEach(([n]) => off(n)); await sleep(400);
+      say('Redesenhando o processo (TO-BE) para o novo sistema');
+      cap.textContent = '';
+      for (const [n, x, y] of tobe) { await moveTo(x, y, 420); await click(); on(n); await sleep(180); }
+      cap.textContent = 'TO-BE: 2 etapas, aprovação automática no sistema';
+      await sleep(1700);
+    }
+
+    // ===== Cena 3: Lean Inception =====
+    const s3 = scenes[2];
+    title(s3, 'Lean Inception · melhorias e soluções', 'Workshop com o squad');
+    const CHECK = ['Visão do produto', 'É / Não é / Faz / Não faz', 'Personas', 'Jornadas do usuário', 'Brainstorming de funcionalidades', 'Sequenciador (MVP)'];
+    const checks = CHECK.map((t, i) => {
+      const y = 134 + i * 24;
+      const box = el('rect', { x: 22, y: y - 9, width: 12, height: 12, rx: 3, fill: '#fff', stroke: '#94A3B8' }, s3);
+      const tick = el('path', { d: `M25 ${y - 3} l2.5 2.5 5 -5`, fill: 'none', stroke: '#fff', 'stroke-width': 1.8, 'stroke-linecap': 'round', class: 'i-f', style: 'opacity:0' }, s3);
+      el('text', { x: 42, y, class: 'i-l' }, s3, t);
+      return { box, tick, y };
+    });
+    const vision = fadeG(s3);
+    el('rect', { x: 20, y: 284, width: 196, height: 54, rx: 6, fill: '#EFF6FF', stroke: '#BFDBFE' }, vision);
+    el('text', { x: 30, y: 299, class: 'i-s', style: 'font-weight:700;fill:#1D4ED8' }, vision, 'VISÃO DO PRODUTO');
+    lines2(vision, 30, 313, '“Um só sistema, do pedido à|aprovação, sem planilhas.”', { class: 'i-l' });
+    const WAVES = [['Onda 1 · MVP', '#DBEAFE', ['Cadastro único', 'Workflow de aprovação', 'Integração com o ERP']], ['Onda 2', '#F1F5F9', ['Painel de status', 'Notificações', 'Relatórios automáticos']], ['Onda 3', '#F1F5F9', ['App mobile', 'Indicadores avançados']]];
+    const chips = [];
+    WAVES.forEach(([h, c, fs], w) => {
+      const x = 236 + w * 116;
+      el('rect', { x, y: 116, width: 110, height: 20, rx: 4, fill: c }, s3);
+      el('text', { x: x + 55, y: 129.5, 'text-anchor': 'middle', class: 'i-l', style: 'font-weight:700' }, s3, h);
+      el('rect', { x, y: 140, width: 110, height: 104, rx: 4, fill: '#F8FAFC' }, s3);
+      fs.forEach((f, j) => {
+        const g2 = fadeG(s3), y = 146 + j * 31;
+        el('rect', { x: x + 4, y, width: 102, height: 24, rx: 4, fill: '#fff', stroke: '#CBD5E1' }, g2);
+        el('text', { x: x + 12, y: y + 15, class: 'i-l', style: 'font-size:7.5px' }, g2, f);
+        chips.push([g2, x + 55, y + 12]);
+      });
+    });
+    const mvp = fadeG(s3);
+    el('rect', { x: 231, y: 111, width: 120, height: 138, rx: 7, fill: 'none', stroke: '#10B981', 'stroke-width': 2, 'stroke-dasharray': '5 3' }, mvp);
+    el('text', { x: 291, y: 263, 'text-anchor': 'middle', class: 'i-t2', style: 'fill:#059669' }, mvp, 'MVP · 1º go-live');
+    el('text', { x: 236, y: 300, class: 'i-s' }, s3, 'As melhorias priorizadas no brainstorming viram funcionalidades,');
+    el('text', { x: 236, y: 312, class: 'i-s' }, s3, 'organizadas em ondas de entrega.');
+    async function play3() {
+      say('Lean Inception: alinhando visão, escopo e funcionalidades');
+      for (const [i, c] of checks.entries()) {
+        await moveTo(28, c.y - 3, 380); await click();
+        c.box.setAttribute('fill', '#10B981'); c.box.setAttribute('stroke', '#10B981'); on(c.tick);
+        say('Lean Inception · ' + CHECK[i]);
+        if (i === 0) on(vision);
+        await sleep(300);
+      }
+      say('Sequenciador: distribuindo as funcionalidades em ondas');
+      for (const [n, x, y] of chips) { await moveTo(x, y, 330); await click(); on(n); await sleep(100); }
+      on(mvp); say('MVP definido: a Onda 1 entra no primeiro go-live');
+      await sleep(1700);
+    }
+
+    // ===== Cena 4: gestão à vista (quadro estilo Monday) =====
+    const s4 = scenes[3];
+    title(s4, 'Quadro do projeto · gestão à vista', 'Atualizado para todos os times');
+    [['Tarefa', 30], ['Resp.', 230], ['Status', 288], ['Prazo', 356], ['Linha do tempo · fev → abr', 410]].forEach(([t, x]) => el('text', { x, y: 120, class: 'i-s', style: 'font-weight:700' }, s4, t));
+    const ST = { done: ['#00C875', 'Feito'], prog: ['#FDAB3D', 'Em andamento'], todo: ['#C4C4C4', 'A fazer'] };
+    const TX = d => 410 + d / 89 * 170;
+    const groupHdr = (y, name, c) => {
+      el('rect', { x: 20, y, width: 564, height: 18, rx: 3, fill: '#F1F5F9' }, s4);
+      el('rect', { x: 20, y, width: 3, height: 18, fill: c }, s4);
+      el('text', { x: 30, y: y + 12.5, class: 'i-t2', style: `fill:${c}` }, s4, name);
+      return el('text', { x: 580, y: y + 12.5, 'text-anchor': 'end', class: 'i-s', style: 'font-weight:700' }, s4, '');
+    };
+    const g1p = groupHdr(126, 'Fase 1 · Preparação', '#3B82F6');
+    const g2p = groupHdr(210, 'Fase 2 · Implantação', '#8B5CF6');
+    const ROWS = [
+      ['Kick-off com os squads', 'PR', '#3B82F6', '05/02', 3, 5, 148, 0],
+      ['Mapeamento TO-BE aprovado', 'PR', '#3B82F6', '19/02', 6, 19, 168, 0],
+      ['Parametrização do sistema', 'TI', '#8B5CF6', '12/03', 20, 40, 188, 0],
+      ['Migração de dados', 'TI', '#8B5CF6', '26/03', 41, 54, 232, 1],
+      ['Treinamento dos usuários', 'QA', '#06B6D4', '09/04', 55, 68, 252, 1],
+      ['Go-live', 'OP', '#10B981', '16/04', 69, 75, 272, 1],
+      ['Operação assistida', 'OP', '#10B981', '30/04', 76, 89, 292, 1]
+    ];
+    const rows = ROWS.map(([t, ini, c, date, d0, d1, y, grp]) => {
+      el('line', { x1: 20, y1: y + 19, x2: 584, y2: y + 19, stroke: '#EEF2F7' }, s4);
+      el('rect', { x: 20, y, width: 3, height: 18, fill: grp ? '#8B5CF6' : '#3B82F6', 'fill-opacity': .5 }, s4);
+      el('text', { x: 30, y: y + 12.5, class: 'i-l' }, s4, t);
+      el('circle', { cx: 240, cy: y + 9, r: 7, fill: c }, s4);
+      el('text', { x: 240, y: y + 11.5, 'text-anchor': 'middle', style: 'font-size:6px;font-weight:700;fill:#fff' }, s4, ini);
+      const pill = el('rect', { x: 268, y: y + 2, width: 80, height: 14, rx: 2 }, s4);
+      const pt = el('text', { x: 308, y: y + 12, 'text-anchor': 'middle', style: 'font-size:7px;font-weight:700;fill:#fff' }, s4);
+      el('text', { x: 356, y: y + 12.5, class: 'i-l' }, s4, date);
+      el('rect', { x: 410, y: y + 6, width: 170, height: 6, rx: 3, fill: '#F1F5F9' }, s4);
+      const bar = el('rect', { x: TX(d0), y: y + 6, width: Math.max(4, TX(d1) - TX(d0)), height: 6, rx: 3 }, s4);
+      return { pill, pt, bar, t, date, d0, d1, y, grp, st: 'todo' };
+    });
+    const today = el('g', { class: 'i-today' }, s4);
+    el('line', { x1: 0, y1: 140, x2: 0, y2: 312, stroke: '#DC2626', 'stroke-width': 1, 'stroke-dasharray': '3 2' }, today);
+    el('text', { x: 0, y: 318, 'text-anchor': 'middle', style: 'font-size:6.5px;font-weight:700;fill:#DC2626' }, today, 'hoje');
+    const setToday = d => { today.style.transform = `translate(${TX(d)}px,0)`; };
+    el('text', { x: 30, y: 338, class: 'i-t2' }, s4, 'Progresso geral');
+    el('rect', { x: 110, y: 331, width: 400, height: 8, rx: 4, fill: '#EEF2F7' }, s4);
+    const prog = el('rect', { x: 110, y: 331, width: 0, height: 8, rx: 4, fill: '#00C875', style: 'transition:width .5s ease' }, s4);
+    const progT = el('text', { x: 580, y: 338, 'text-anchor': 'end', class: 'i-t2' }, s4, '');
+    const setSt = (r, s) => { r.st = s; r.pill.setAttribute('fill', ST[s][0]); r.pt.textContent = ST[s][1]; r.bar.setAttribute('fill', ST[s][0]); };
+    const refresh = () => {
+      const d = rows.filter(r => r.st === 'done').length;
+      prog.setAttribute('width', 400 * d / rows.length);
+      progT.textContent = Math.round(100 * d / rows.length) + '%';
+      g1p.textContent = rows.filter(r => !r.grp && r.st === 'done').length + '/3 concluídas';
+      g2p.textContent = rows.filter(r => r.grp && r.st === 'done').length + '/4 concluídas';
+    };
+    function reset4() { rows.forEach((r, i) => setSt(r, i < 2 ? 'done' : i === 2 ? 'prog' : 'todo')); setToday(25); refresh(); }
+    async function play4() {
+      say('Gestão à vista: prazos, responsáveis e próximo passo para todos os times');
+      await sleep(1500);
+      for (const r of rows.slice(2)) {
+        if (r.st === 'todo') {
+          await moveTo(308, r.y + 9, 450); await click(); setSt(r, 'prog'); setToday(r.d0);
+          say('Em andamento: ' + r.t); await sleep(650);
+        }
+        await moveTo(308, r.y + 9, 300); await click(); setSt(r, 'done'); setToday(r.d1); refresh();
+        say('Concluído: ' + r.t + ' · ' + r.date); await sleep(600);
+      }
+      say('Cronograma cumprido: todas as entregas concluídas no prazo');
+      await sleep(1500);
+    }
+
+    // ===== Cena 5: resultado =====
+    const s5 = scenes[4];
+    title(s5, 'Resultado do projeto', 'Dashboards de acompanhamento');
+    const KPI = [['Adoção do sistema', 96, '%', ''], ['Tempo do processo', 45, '%', '−'], ['Retrabalho', 70, '%', '−'], ['Entregas no prazo', 100, '%', '']];
+    const kpis = KPI.map(([l, v, u, s], i) => {
+      const x = 20 + (i % 2) * 142, y = 114 + Math.floor(i / 2) * 56;
+      el('rect', { x, y, width: 136, height: 50, rx: 6, fill: '#F8FAFC', stroke: '#E2E8F0' }, s5);
+      el('text', { x: x + 10, y: y + 16, class: 'i-s' }, s5, l);
+      const t = el('text', { x: x + 10, y: y + 40, style: 'font-size:18px;font-weight:700;fill:#1E3A6E;font-variant-numeric:tabular-nums' }, s5, '');
+      return { t, v, u, s };
+    });
+    el('rect', { x: 20, y: 228, width: 278, height: 116, rx: 6, fill: '#F8FAFC', stroke: '#E2E8F0' }, s5);
+    el('text', { x: 30, y: 243, class: 'i-t2' }, s5, 'Solicitações concluídas no prazo (%)');
+    const MON = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai'], VAL = [62, 70, 81, 90, 96];
+    const CX = i => 56 + i * 58, CY = v => 330 - (v - 50) / 50 * 70;
+    [50, 75, 100].forEach(v => { el('line', { x1: 44, y1: CY(v), x2: 290, y2: CY(v), stroke: '#EEF2F7' }, s5); el('text', { x: 40, y: CY(v) + 2.5, 'text-anchor': 'end', class: 'i-s' }, s5, v); });
+    MON.forEach((m, i) => el('text', { x: CX(i), y: 341, 'text-anchor': 'middle', class: 'i-s' }, s5, m));
+    const line = el('path', { d: VAL.map((v, i) => (i ? 'L' : 'M') + CX(i) + ' ' + CY(v)).join(' '), fill: 'none', stroke: '#2563EB', 'stroke-width': 2, 'stroke-linejoin': 'round' }, s5);
+    const cdots = VAL.map((v, i) => el('circle', { cx: CX(i), cy: CY(v), r: 3, fill: '#fff', stroke: '#2563EB', 'stroke-width': 2, class: 'i-f', style: 'opacity:0' }, s5));
+    el('rect', { x: 310, y: 114, width: 274, height: 190, rx: 6, fill: '#F8FAFC', stroke: '#E2E8F0' }, s5);
+    el('text', { x: 320, y: 130, class: 'i-t2' }, s5, 'Documentação final');
+    const DOCS = [['Mapa TO-BE (BPMN)', '#F59E0B'], ['Manual do usuário', '#3B82F6'], ['POPs atualizados (ISO 9001)', '#10B981'], ['Matriz de responsabilidades', '#8B5CF6'], ['Termo de aceite do projeto', '#1E3A6E'], ['Lições aprendidas', '#EC4899']];
+    const docs = DOCS.map(([t, c], i) => {
+      const g2 = fadeG(s5), y = 140 + i * 26;
+      el('rect', { x: 320, y, width: 12, height: 16, rx: 2, fill: c }, g2);
+      el('path', { d: `M323 ${y + 5} H329 M323 ${y + 8} H329 M323 ${y + 11} H327`, stroke: '#fff', 'stroke-width': 1 }, g2);
+      el('text', { x: 340, y: y + 11.5, class: 'i-l' }, g2, t);
+      el('text', { x: 572, y: y + 11.5, 'text-anchor': 'end', style: 'font-size:9px;font-weight:700;fill:#10B981' }, g2, '✓');
+      return [g2, 440, y + 8];
+    });
+    const stamp = fadeG(s5);
+    el('rect', { x: 380, y: 316, width: 204, height: 26, rx: 13, fill: '#10B981' }, stamp);
+    el('text', { x: 482, y: 333, 'text-anchor': 'middle', style: 'font-size:9.5px;font-weight:700;fill:#fff' }, stamp, 'Projeto concluído ✓');
+    const L = line.getTotalLength();
+    function reset5() {
+      kpis.forEach(k => { k.t.textContent = k.s + '0' + k.u; });
+      line.style.transition = 'none'; line.style.strokeDasharray = L; line.style.strokeDashoffset = L;
+    }
+    async function play5() {
+      say('Dashboards de acompanhamento do resultado');
+      const t0 = performance.now();
+      await new Promise(res => (function f(t) {
+        const k = Math.max(0, Math.min(1, (t - t0) / 1000)), e = 1 - Math.pow(1 - k, 3);
+        kpis.forEach(q => { q.t.textContent = q.s + Math.round(q.v * e) + q.u; });
+        k < 1 ? requestAnimationFrame(f) : res();
+      })(t0));
+      line.getBoundingClientRect();
+      line.style.transition = 'stroke-dashoffset 1.2s ease'; line.style.strokeDashoffset = 0;
+      for (const d of cdots) { on(d); await sleep(240); }
+      await sleep(300);
+      say('Documentação final do projeto');
+      for (const [n, x, y] of docs) { await moveTo(x, y, 380); await click(); on(n); await sleep(140); }
+      on(stamp); setStep(5);
+      say('Projeto concluído ✓ sistema implantado, acompanhado e documentado');
+      await moveTo(560, 330, 600);
+      await sleep(3500);
+    }
+
+    // ---- controle ----
+    function resetAll() {
+      scenes.forEach(s => { s.style.opacity = 0; s.querySelectorAll('.i-f').forEach(off); });
+      checks.forEach(c => { c.box.setAttribute('fill', '#fff'); c.box.setAttribute('stroke', '#94A3B8'); });
+      setPill(0); cap.textContent = ''; reset4(); reset5(); setStep(0);
+    }
+    const stage = $('iStage');
+    async function show(k) {
+      stage.classList.add('fade'); await sleep(420);
+      scenes.forEach((s, i) => { s.style.opacity = i === k ? 1 : 0; });
+      setStep(k); await moveTo(300, 220, 10);
+      stage.classList.remove('fade'); await sleep(350);
+    }
+
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    let t0 = performance.now(), total = 70;
+    (function tick() {
+      const s = (performance.now() - t0) / 1000;
+      $('iTime').textContent = fmt(Math.min(s, total));
+      $('iLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      $('iProg').style.width = Math.min(100, s / total * 100) + '%';
+      requestAnimationFrame(tick);
+    })();
+
+    resetAll();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      scenes[4].style.opacity = 1; scenes[4].querySelectorAll('.i-f').forEach(on);
+      kpis.forEach(q => { q.t.textContent = q.s + q.v + q.u; }); line.style.strokeDashoffset = 0;
+      setStep(5); say('Projeto concluído ✓ sistema implantado, acompanhado e documentado');
+      return;
+    }
+    const PLAY = [play1, play2, play3, play4, play5];
+    (async function loop() {
+      for (;;) {
+        resetAll(); t0 = performance.now();
+        for (let k = 0; k < PLAY.length; k++) { await show(k); await PLAY[k](); }
+        total = Math.round((performance.now() - t0) / 1000); $('iTot').textContent = fmt(total);
       }
     })();
   })();
