@@ -136,8 +136,11 @@
   .rec-status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2);flex:none}
   .rec-controls{display:flex;align-items:center;gap:10px;padding:0 14px 12px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
   .rec-controls svg{width:12px;height:12px;fill:var(--text);flex:none}
-  .rec-progress{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
-  .rec-progress span{display:block;height:100%;width:0;background:var(--grad)}
+  .rec-progress{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1);position:relative;cursor:pointer;touch-action:none;outline:none}
+  .rec-progress::before{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+  .rec-progress span{display:block;height:100%;width:0;background:var(--grad);border-radius:4px}
+  .rec-progress:hover,.rec-progress:focus-visible{height:6px}
+  .rec-knob{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(34,211,238,.35);pointer-events:none;display:block}
   .flow-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
   .metric{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02)}
   .metric small{display:block;font-size:11px;color:var(--muted)}
@@ -422,6 +425,13 @@
     .zoom-hint{display:none}
   }
   body.zoom-open{overflow:hidden}
+
+  /* Player: play/pausa e busca */
+  .rec-controls .rec-play{display:grid;place-items:center;width:26px;height:22px;padding:0;border:none;border-radius:6px;background:rgba(255,255,255,.08);cursor:pointer;flex:none;transition:background .2s}
+  .rec-controls .rec-play:hover{background:rgba(255,255,255,.16)}
+  .rec-controls .rec-play svg{width:11px;height:11px;fill:var(--text)}
+  .rec.seeking *{transition:none!important;animation:none!important}
+  .rec.paused *{animation-play-state:paused!important}
 
   /* Responsive */
   @media (max-width:980px){
@@ -1303,6 +1313,131 @@
     io.observe(el);
   });
 
+  // ---------- Player das gravações: relógio controlado (play, pausa e busca) ----------
+  // Cada animação usa PL.sleep() em vez de setTimeout. O relógio só anda quando o player está tocando,
+  // e para "voltar" o player reinicia o roteiro e avança rápido (sem transições) até o ponto escolhido.
+  const Player = (() => {
+    const list = [];
+    const ch = new MessageChannel(), q = [];
+    ch.port1.onmessage = () => { const r = q.shift(); if (r) r(); };
+    const flush = () => new Promise(r => { q.push(r); ch.port2.postMessage(0); });
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const PLAY = '<svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></svg>';
+    const PAUSE = '<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';
+
+    function make() {
+      const p = { now: 0, gen: 0, timers: [], playing: true, seeking: false, adv: false, total: 0, ready: false, drag: null, iter: null };
+      p.time = () => p.now;
+      p.sleep = ms => new Promise(res => {
+        const t = { at: p.now + ms, res, g: p.gen };
+        let i = p.timers.length;
+        while (i > 0 && p.timers[i - 1].at > t.at) i--;
+        p.timers.splice(i, 0, t);
+      });
+      p.frame = cb => p.sleep(16).then(() => cb(p.now));
+      p.advance = async (target, g) => {
+        while (g === p.gen) {
+          const t = p.timers[0];
+          if (!t || t.at > target) break;
+          p.timers.shift();
+          if (t.g !== g) continue;
+          p.now = t.at; t.res();
+          await flush();
+        }
+        if (g === p.gen && target !== Infinity) p.now = Math.max(p.now, target);
+      };
+      // começa o roteiro do zero (uma volta completa); ao terminar, recomeça sozinho
+      p.run = loop => {
+        p.gen++; p.timers = []; p.now = 0;
+        const g = p.gen;
+        const done = Promise.resolve().then(() => p.iter()).then(() => { if (loop && g === p.gen) p.run(true); });
+        return { g, done };
+      };
+      p.measure = async () => {
+        p.rec.classList.add('seeking');
+        const { g, done } = p.run(false);
+        let fin = false; done.then(() => { fin = true; });
+        await flush();
+        while (!fin && g === p.gen) {
+          if (!p.timers.length) { await flush(); if (!p.timers.length) break; continue; }
+          await p.advance(p.timers[0].at, g);
+        }
+        p.total = p.now;
+        p.rec.classList.remove('seeking');
+      };
+      p.seek = async ms => {
+        p.seeking = true;
+        p.rec.classList.add('seeking');
+        const target = Math.max(0, Math.min(ms, p.total - 60));
+        const { g } = p.run(true);
+        await flush();
+        await p.advance(target, g);
+        if (g === p.gen) { p.rec.classList.remove('seeking'); p.seeking = false; }
+      };
+      p.setPlaying = on => {
+        p.playing = on;
+        p.rec.classList.toggle('paused', !on);
+        p.btn.innerHTML = on ? PAUSE : PLAY;
+        p.btn.setAttribute('aria-label', on ? 'Pausar' : 'Reproduzir');
+        p.btn.title = on ? 'Pausar' : 'Reproduzir';
+      };
+      p.ui = () => {
+        if (!p.ready) return;
+        const s = p.now / 1000, f = p.drag != null ? p.drag : Math.min(1, p.now / p.total);
+        p.tNow.textContent = fmt(p.drag != null ? f * p.total / 1000 : Math.min(s, p.total / 1000));
+        p.live.textContent = 'REC ' + mmss(s);
+        p.fill.style.width = f * 100 + '%';
+        p.knob.style.left = f * 100 + '%';
+      };
+      // liga o player a uma gravação: iter = uma volta completa do roteiro
+      p.start = (svg, iter) => {
+        p.iter = iter;
+        const rec = p.rec = svg.closest('.rec');
+        const ctr = rec.querySelector('.rec-controls');
+        const spans = ctr.querySelectorAll(':scope > span');
+        p.tNow = spans[0]; p.tTot = spans[1];
+        p.live = rec.querySelector('.rec-live');
+        const bar = ctr.querySelector('.rec-progress');
+        p.fill = bar.querySelector('span');
+        p.knob = document.createElement('i'); p.knob.className = 'rec-knob'; bar.appendChild(p.knob);
+        const old = ctr.querySelector(':scope > svg');
+        p.btn = document.createElement('button'); p.btn.type = 'button'; p.btn.className = 'rec-play';
+        old.replaceWith(p.btn);
+        p.setPlaying(true);
+        p.btn.addEventListener('click', e => { e.stopPropagation(); p.setPlaying(!p.playing); });
+        const frac = e => { const b = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)); };
+        bar.addEventListener('pointerdown', e => { if (!p.ready) return; e.preventDefault(); bar.setPointerCapture(e.pointerId); p.drag = frac(e); });
+        bar.addEventListener('pointermove', e => { if (p.drag != null) p.drag = frac(e); });
+        const end = () => { if (p.drag == null) return; const f = p.drag; p.drag = null; p.seek(f * p.total); };
+        bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+        bar.setAttribute('role', 'slider'); bar.setAttribute('aria-label', 'Posição do vídeo'); bar.tabIndex = 0;
+        bar.addEventListener('keydown', e => {
+          if (!p.ready) return;
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); p.seek(p.now + (e.key === 'ArrowLeft' ? -5000 : 5000)); }
+          if (e.key === ' ') { e.preventDefault(); p.setPlaying(!p.playing); }
+        });
+        list.push(p);
+        queue = queue.then(async () => { await p.measure(); p.tTot.textContent = fmt(p.total / 1000); p.run(true); p.ready = true; });
+      };
+      return p;
+    }
+    let queue = Promise.resolve();
+    let last = performance.now();
+    (function tick(ts) {
+      const dt = Math.min(100, Math.max(0, (ts || performance.now()) - last)); last = ts || performance.now();
+      for (const p of list) {
+        if (p.ready && p.playing && !p.seeking && !p.adv) {
+          p.adv = true; const g = p.gen;
+          p.advance(p.now + dt, g).then(() => { p.adv = false; });
+        }
+        p.ui();
+      }
+      requestAnimationFrame(tick);
+    })();
+    return { make };
+  })();
+
   // ---------- Gravação de tela: montagem do mapeamento BPMN ----------
   (() => {
     const $ = id => document.getElementById(id);
@@ -1311,7 +1446,7 @@
     const world = $('world'), cur = $('cur'), ghost = $('ghost'), rip = $('rip'), hl = $('palhl');
     const stage = $('stage'), status = $('recStatus');
     const live = $('recLive'), tNow = $('recTime'), tTot = $('recTotal'), prog = $('recProg');
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const PL = Player.make(), sleep = PL.sleep;
     const PAL = { start: 40, task: 82, gw: 124, end: 166, flow: 208, lane: 250, zoom: 322 };
     const ICON = {
       start: '<circle r="9" fill="#E8F8EE" stroke="#22A35A" stroke-width="2"/>',
@@ -1467,31 +1602,17 @@
       say('Processo de recebimento de nota mapeado ✓');
     }
 
-    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    let t0 = performance.now(), total = 62;
-    tTot.textContent = fmt(total);
-    (function tick() {
-      const s = (performance.now() - t0) / 1000;
-      tNow.textContent = fmt(Math.min(s, total));
-      live.textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-      prog.style.width = Math.min(100, s / total * 100) + '%';
-      requestAnimationFrame(tick);
-    })();
-
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
 
-    (async function loop() {
-      for (;;) {
-        reset(); t0 = performance.now();
-        await sleep(500);
-        await script();
-        await sleep(3500);
-        total = Math.round((performance.now() - t0) / 1000); tTot.textContent = fmt(total);
-        stage.classList.add('fade'); await sleep(500);
-        reset(); await moveTo(330, 190, 10);
-        stage.classList.remove('fade');
-      }
-    })();
+    PL.start(svg, async () => {
+      reset(); say('Abrindo o modelador…');
+      await moveTo(330, 190, 10);
+      stage.classList.remove('fade');
+      await sleep(500);
+      await script();
+      await sleep(3500);
+      stage.classList.add('fade'); await sleep(500);
+    });
   })();
 
   // ---------- Gravação de tela: dashboard interativo ----------
@@ -1506,7 +1627,7 @@
       if (parent) parent.appendChild(n);
       return n;
     };
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const PL = Player.make(), sleep = PL.sleep;
     const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
     const kbrl = v => 'R$ ' + (v / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mil';
 
@@ -1627,12 +1748,12 @@
     let now = null;
     function go(target, ms = 900) {
       const from = now || mix(target, target, 0);
-      const t0 = performance.now();
+      const t0 = PL.time();
       return new Promise(res => {
         (function f(t) {
           const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
           now = mix(from, target, e); paint(now);
-          k < 1 ? requestAnimationFrame(f) : res();
+          k < 1 ? PL.frame(f) : res();
         })(t0);
       });
     }
@@ -1652,27 +1773,21 @@
     };
     const say = t => { $('dStatus').textContent = t; };
 
-    // ---- relógio do vídeo ----
-    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    let t0 = performance.now(), total = 32;
-    (function tick() {
-      const s = (performance.now() - t0) / 1000;
-      $('dTime').textContent = fmt(Math.min(s, total));
-      $('dLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-      $('dProg').style.width = Math.min(100, s / total * 100) + '%';
-      requestAnimationFrame(tick);
-    })();
-
     let Y = 1, M = 0;
-    setSel(yBtn, Y); setSel(mBtn, M);
-    now = data(YRS[Y], M); paint(now);
+    const start = () => {
+      Y = 1; M = 0;
+      setSel(yBtn, Y); setSel(mBtn, M);
+      now = data(YRS[Y], M); paint(now);
+      bars.forEach(b => b.rc.setAttribute('fill', '#DC2626'));
+    };
+    start();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { say('Filtro: ' + MES_L[M] + '/' + YRS[Y]); return; }
 
     const steps = [['m', 1], ['m', 2], ['hover', 0], ['m', 3], ['m', 4], ['y', 0], ['m', 0], ['m', 2], ['hover', 0], ['y', 1], ['m', 0]];
-    (async function loop() {
-      await sleep(800);
-      for (;;) {
-        t0 = performance.now();
+    PL.start(svg, async () => {
+        start(); say('Abrindo o dashboard…');
+        await moveTo(300, 250, 10);
+        await sleep(800);
         for (const [k, v] of steps) {
           if (k === 'm') {
             const b = mBtn[v];
@@ -1697,10 +1812,7 @@
             bars[top].rc.setAttribute('fill', '#DC2626');
           }
         }
-        total = Math.round((performance.now() - t0) / 1000);
-        $('dTot').textContent = fmt(total);
-      }
-    })();
+    });
   })();
 
   // ---------- Gravação de tela: manual operacional + agente de IA ----------
@@ -1708,7 +1820,7 @@
     const $ = id => document.getElementById(id);
     const NS = 'http://www.w3.org/2000/svg';
     const svg = $('agent'); if (!svg) return;
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const PL = Player.make(), sleep = PL.sleep;
     const el = (tag, attrs, parent, text) => {
       const n = document.createElementNS(NS, tag);
       for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -1859,7 +1971,7 @@
     }
 
     function reset() {
-      DOC_IDS.forEach(id => { $(id).textContent = ''; });
+      DOC_IDS.forEach(id => { $(id).textContent = ''; }); $('aGenR').setAttribute('fill', '#3B82F6'); $('aExpR').setAttribute('fill', '#1E3A6E'); $('aAddR').setAttribute('fill', '#fff');
       ['aC1', 'aC2', 'aC3', 'aC4', 'aF1', 'aF2'].forEach(id => $(id).classList.remove('on'));
       mark(null); msgs.innerHTML = ''; $('aEmpty').style.opacity = 1;
       input.textContent = 'Pergunte sobre o processo…'; input.style.fill = '#94A3B8';
@@ -1874,36 +1986,22 @@
       say('Manual operacional gerado a partir do mapeamento ✓');
     }
 
-    // ---- relógio do vídeo ----
-    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    let t0 = performance.now(), total = 50;
-    (function tick() {
-      const s = (performance.now() - t0) / 1000;
-      $('aTime').textContent = fmt(Math.min(s, total));
-      $('aLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-      $('aProg').style.width = Math.min(100, s / total * 100) + '%';
-      requestAnimationFrame(tick);
-    })();
-
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
 
-    (async function loop() {
-      for (;;) {
-        reset(); t0 = performance.now();
-        await sleep(600);
-        await playA();
-        await sleep(2200);
-        stage.classList.add('fade'); await sleep(450);
-        sceneA.style.opacity = 0; sceneB.style.opacity = 1; await moveTo(300, 220, 10);
-        stage.classList.remove('fade'); await sleep(400);
-        await playB();
-        await sleep(3500);
-        total = Math.round((performance.now() - t0) / 1000); $('aTot').textContent = fmt(total);
-        stage.classList.add('fade'); await sleep(500);
-        reset(); await moveTo(300, 200, 10);
-        stage.classList.remove('fade');
-      }
-    })();
+    PL.start(svg, async () => {
+      reset(); say('Abrindo o mapeamento…');
+      await moveTo(300, 200, 10);
+      stage.classList.remove('fade');
+      await sleep(600);
+      await playA();
+      await sleep(2200);
+      stage.classList.add('fade'); await sleep(450);
+      sceneA.style.opacity = 0; sceneB.style.opacity = 1; await moveTo(300, 220, 10);
+      stage.classList.remove('fade'); await sleep(400);
+      await playB();
+      await sleep(3500);
+      stage.classList.add('fade'); await sleep(500);
+    });
   })();
 
   // ---------- Gravação de tela: plano de metas OKR ----------
@@ -1911,7 +2009,7 @@
     const $ = id => document.getElementById(id);
     const NS = 'http://www.w3.org/2000/svg';
     const svg = $('okr'); if (!svg) return;
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const PL = Player.make(), sleep = PL.sleep;
     const el = (tag, attrs, parent, text) => {
       const n = document.createElementNS(NS, tag);
       for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -2007,12 +2105,12 @@
       }));
     }
     function go(target, ms = 1100) {
-      const from = now.map(r => r.slice()), t0 = performance.now();
+      const from = now.map(r => r.slice()), t0 = PL.time();
       return new Promise(res => {
         (function f(t) {
           const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
           now = from.map((r, i) => r.map((v, j) => v + (target[i][j] - v) * e)); paint(now);
-          k < 1 ? requestAnimationFrame(f) : res();
+          k < 1 ? PL.frame(f) : res();
         })(t0);
       });
     }
@@ -2114,33 +2212,19 @@
       say('Ciclo anual concluído ✓ 100% dos objetivos atingidos');
     }
 
-    // ---- relógio do vídeo ----
-    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    let t0 = performance.now(), total = 55;
-    (function tick() {
-      const s = (performance.now() - t0) / 1000;
-      $('oTime').textContent = fmt(Math.min(s, total));
-      $('oLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-      $('oProg').style.width = Math.min(100, s / total * 100) + '%';
-      requestAnimationFrame(tick);
-    })();
-
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
 
     const stage = $('oStage');
-    (async function loop() {
-      for (;;) {
-        reset(); t0 = performance.now();
-        await sleep(600);
-        await plan();
-        await year();
-        await sleep(3800);
-        total = Math.round((performance.now() - t0) / 1000); $('oTot').textContent = fmt(total);
-        stage.classList.add('fade'); await sleep(500);
-        reset(); await moveTo(300, 220, 10);
-        stage.classList.remove('fade');
-      }
-    })();
+    PL.start(svg, async () => {
+      reset(); say('Abrindo o planejamento…');
+      await moveTo(300, 220, 10);
+      stage.classList.remove('fade');
+      await sleep(600);
+      await plan();
+      await year();
+      await sleep(3800);
+      stage.classList.add('fade'); await sleep(500);
+    });
   })();
 
   // ---------- Gravação de tela: PDCA em rede franqueada ----------
@@ -2148,7 +2232,7 @@
     const $ = id => document.getElementById(id);
     const NS = 'http://www.w3.org/2000/svg';
     const svg = $('gol'); if (!svg) return;
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const PL = Player.make(), sleep = PL.sleep;
     const el = (tag, attrs, parent, text) => {
       const n = document.createElementNS(NS, tag);
       for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -2258,13 +2342,13 @@
       $('gTot').textContent = num(s.t);
     }
     function go(c, ms) {
-      const from = { v: now.v.slice(), t: now.t }, to = { v: STATES[c], t: TOT[c] }, t0 = performance.now();
+      const from = { v: now.v.slice(), t: now.t }, to = { v: STATES[c], t: TOT[c] }, t0 = PL.time();
       return new Promise(res => {
         (function f(t) {
           const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
           now = { v: from.v.map((x, i) => x + (to.v[i] - x) * e), t: from.t + (to.t - from.t) * e };
           paint(now);
-          k < 1 ? requestAnimationFrame(f) : res();
+          k < 1 ? PL.frame(f) : res();
         })(t0);
       });
     }
@@ -2309,7 +2393,7 @@
       now = { v: INIT.slice(), t: 20000 }; paint(now);
       bars.forEach(b => b.hl.setAttribute('opacity', 0));
       $('gPts').innerHTML = ''; line = []; lastTag = null; addPoint(0);
-      setGrid(0); phase(null); cyc.textContent = '0';
+      setGrid(0); phase(null); cyc.textContent = '0'; $('gBtn').setAttribute('fill', '#1E3A6E');
       $('gTot').style.fill = '#fff';
     }
     function finalState() {
@@ -2322,36 +2406,22 @@
       say('Pendências da rede: de 20.000 para 5 ✓');
     }
 
-    // ---- relógio do vídeo ----
-    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    let t0 = performance.now(), total = 50;
-    (function tick() {
-      const s = (performance.now() - t0) / 1000;
-      $('gTime').textContent = fmt(Math.min(s, total));
-      $('gLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-      $('gProg').style.width = Math.min(100, s / total * 100) + '%';
-      requestAnimationFrame(tick);
-    })();
-
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finalState(); return; }
 
     const stage = $('gStage');
-    (async function loop() {
-      for (;;) {
-        reset(); t0 = performance.now();
-        say('Rede franqueada · 20.000 pendências em aberto');
-        await sleep(1800);
-        for (let c = 1; c < TOT.length; c++) await cycle(c);
-        phase('all'); $('gTot').style.fill = '#6EE7B7';
-        say('Pendências da rede: de 20.000 para 5 ✓ resultado mantido depois');
-        await moveTo(560, 330, 700);
-        await sleep(4000);
-        total = Math.round((performance.now() - t0) / 1000); $('gTotT').textContent = fmt(total);
-        stage.classList.add('fade'); await sleep(500);
-        reset(); await moveTo(300, 200, 10);
-        stage.classList.remove('fade');
-      }
-    })();
+    PL.start(svg, async () => {
+      reset();
+      await moveTo(300, 200, 10);
+      stage.classList.remove('fade');
+      say('Rede franqueada · 20.000 pendências em aberto');
+      await sleep(1800);
+      for (let c = 1; c < TOT.length; c++) await cycle(c);
+      phase('all'); $('gTot').style.fill = '#6EE7B7';
+      say('Pendências da rede: de 20.000 para 5 ✓ resultado mantido depois');
+      await moveTo(560, 330, 700);
+      await sleep(4000);
+      stage.classList.add('fade'); await sleep(500);
+    });
   })();
 
   // ---------- Gravação de tela: implantação de sistemas ----------
@@ -2359,7 +2429,7 @@
     const $ = id => document.getElementById(id);
     const NS = 'http://www.w3.org/2000/svg';
     const svg = $('impl'); if (!svg) return;
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const PL = Player.make(), sleep = PL.sleep;
     const el = (tag, attrs, parent, text) => {
       const n = document.createElementNS(NS, tag);
       for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -2675,11 +2745,11 @@
     }
     async function play5() {
       say('Dashboards de acompanhamento do resultado');
-      const t0 = performance.now();
+      const t0 = PL.time();
       await new Promise(res => (function f(t) {
         const k = Math.max(0, Math.min(1, (t - t0) / 1000)), e = 1 - Math.pow(1 - k, 3);
         kpis.forEach(q => { q.t.textContent = q.s + Math.round(q.v * e) + q.u; });
-        k < 1 ? requestAnimationFrame(f) : res();
+        k < 1 ? PL.frame(f) : res();
       })(t0));
       line.getBoundingClientRect();
       line.style.transition = 'stroke-dashoffset 1.2s ease'; line.style.strokeDashoffset = 0;
@@ -2707,16 +2777,6 @@
       stage.classList.remove('fade'); await sleep(350);
     }
 
-    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    let t0 = performance.now(), total = 70;
-    (function tick() {
-      const s = (performance.now() - t0) / 1000;
-      $('iTime').textContent = fmt(Math.min(s, total));
-      $('iLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-      $('iProg').style.width = Math.min(100, s / total * 100) + '%';
-      requestAnimationFrame(tick);
-    })();
-
     resetAll();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       scenes[4].style.opacity = 1; scenes[4].querySelectorAll('.i-f').forEach(on);
@@ -2725,13 +2785,10 @@
       return;
     }
     const PLAY = [play1, play2, play3, play4, play5];
-    (async function loop() {
-      for (;;) {
-        resetAll(); t0 = performance.now();
-        for (let k = 0; k < PLAY.length; k++) { await show(k); await PLAY[k](); }
-        total = Math.round((performance.now() - t0) / 1000); $('iTot').textContent = fmt(total);
-      }
-    })();
+    PL.start(svg, async () => {
+      resetAll(); say('Abrindo o projeto…');
+      for (let k = 0; k < PLAY.length; k++) { await show(k); await PLAY[k](); }
+    });
   })();
 
   // ---------- Player: zoom / tela cheia das gravações ----------
