@@ -403,6 +403,26 @@
   .impl .rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
   .impl .rip.go{animation:rip .45s ease-out}
 
+  /* Player: botão de zoom / tela cheia */
+  .rec-controls .rec-zoom{display:grid;place-items:center;width:28px;height:22px;padding:0;border-radius:6px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;flex:none;transition:background .2s}
+  .rec-controls .rec-zoom:hover{background:rgba(255,255,255,.12)}
+  .rec-controls .rec-zoom svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .stage{cursor:zoom-in}
+  .rec.zoomed .stage{cursor:zoom-out}
+  .rec.zoomed{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(96vw,calc((90vh - 125px) * 1.667));z-index:95;box-shadow:0 30px 90px rgba(0,0,0,.75);border-color:var(--line-strong)}
+  .zoom-backdrop{position:fixed;inset:0;z-index:90;background:rgba(3,5,10,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
+  .zoom-backdrop.on{opacity:1}
+  .zoom-hint{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:var(--muted);font-size:13px}
+  .zoom-hint .rot{display:none}
+  @media (orientation:portrait) and (max-width:700px){.zoom-hint .rot{display:inline}}
+  @media (max-height:520px){
+    .rec.zoomed .rec-bar,.rec.zoomed .rec-status{display:none}
+    .rec.zoomed .rec-controls{padding-top:8px;padding-bottom:8px}
+    .rec.zoomed{width:min(96vw,calc((96vh - 40px) * 1.667))}
+    .zoom-hint{display:none}
+  }
+  body.zoom-open{overflow:hidden}
+
   /* Responsive */
   @media (max-width:980px){
     .hero-grid,.hero-grid.me,.about,.proj-grid,.proj-grid.rev,.cta-box,.video-card{grid-template-columns:1fr}
@@ -2712,6 +2732,46 @@
         total = Math.round((performance.now() - t0) / 1000); $('iTot').textContent = fmt(total);
       }
     })();
+  })();
+
+  // ---------- Player: zoom / tela cheia das gravações ----------
+  (() => {
+    const IN = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    const OUT = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+    const bd = document.createElement('div');
+    bd.className = 'zoom-backdrop';
+    bd.innerHTML = '<div class="zoom-hint"><span class="rot">Gire o celular para ver maior · </span>Toque fora ou pressione Esc para fechar</div>';
+    let open = null;
+    function close() {
+      if (!open) return;
+      const { rec, card, btn } = open;
+      rec.classList.remove('zoomed'); card.style.minHeight = '';
+      btn.innerHTML = IN; btn.title = 'Ampliar'; btn.setAttribute('aria-label', 'Ampliar vídeo');
+      bd.classList.remove('on'); document.body.classList.remove('zoom-open');
+      open = null;
+      setTimeout(() => { if (!open) bd.remove(); }, 260);
+    }
+    function zoom(rec, card, btn) {
+      if (open) close();
+      card.style.minHeight = card.offsetHeight + 'px';
+      document.body.appendChild(bd); bd.getBoundingClientRect(); bd.classList.add('on');
+      rec.classList.add('zoomed'); document.body.classList.add('zoom-open');
+      btn.innerHTML = OUT; btn.title = 'Reduzir'; btn.setAttribute('aria-label', 'Fechar vídeo ampliado');
+      open = { rec, card, btn };
+    }
+    document.querySelectorAll('.rec').forEach(rec => {
+      const ctr = rec.querySelector('.rec-controls'); if (!ctr) return;
+      const card = rec.closest('.flow-card') || rec.parentElement;
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'rec-zoom'; btn.innerHTML = IN;
+      btn.title = 'Ampliar'; btn.setAttribute('aria-label', 'Ampliar vídeo');
+      ctr.appendChild(btn);
+      const toggle = () => (open && open.rec === rec ? close() : zoom(rec, card, btn));
+      btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+      const st = rec.querySelector('.stage'); if (st) st.addEventListener('click', toggle);
+    });
+    bd.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   })();
 
   // Formulário de contato → e-mail via FormSubmit (código-apelido do e-mail de destino)
